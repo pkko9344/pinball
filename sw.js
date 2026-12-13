@@ -1,5 +1,5 @@
 /* 특수선 룰렛 오프라인 캐시 */
-const CACHE = 'pinball-v17-1';
+const CACHE = 'pinball-v18-1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // 같은 출처 파일·Firebase SDK·구글 폰트: 캐시 우선, 백그라운드 갱신 (Firestore 통신 자체는 건드리지 않음)
-  if (url.origin === location.origin || url.hostname === 'www.gstatic.com' || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+  if (url.origin === location.origin || url.hostname === 'www.gstatic.com' || url.hostname === 'cdn.jsdelivr.net' || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(caches.match(req).then(hit => {
       const net = fetch(req).then(res => { if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }).catch(() => hit);
       return hit || net;
