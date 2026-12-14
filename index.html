@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="특수선 룰렛">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>특수선 룰렛 핀볼</title>
+<title>특수선 룰렛</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 /* VOICE: 작은 인디 게임 — 귀엽고 시끄럽고, 버튼은 손에 착 붙게.
-   IDEA: 오락실 캐비닛 속 핀볼판을 동물 크루들이 굴러 내려가는 레이스. 픽셀 폰트, 두꺼운 잉크 외곽선, 납작한 그림자.
-   PICTURE: 5구역 색이 다른 세로 핀볼판이 주인공. 공 대신 얼굴 있는 동물 캐릭터가 부딪히면 표정이 바뀌고 말풍선을 띄움.
+   IDEA: 오락실 캐비닛 속 구슬 코스를 동물 크루들이 굴러 내려가는 레이스(Marble Roulette 참고). 픽셀 폰트, 두꺼운 잉크 외곽선.
+   PICTURE: 6구역 색이 다른 세로 구슬 코스가 주인공. 경사로·핀·물레방아·구불길을 따라 얼굴 있는 동물 캐릭터가 굴러간다.
    COLOUR and TYPE: Sweetie-16 팔레트(잉크 #1a1c2c · 노랑 #ffcd75 · 주황 #ef7d57 · 민트 #73eff7 · 라임 #a7f070 · 보라 #5d275d). 갈무리 픽셀 폰트.
    LAYOUT: 세로 화면은 전광판·보드·버튼이 한 화면, 가로/큰 화면은 보드 크게 + 오른쪽 전광판·버튼. 패널은 아래 카드로. */
 :root{color-scheme:dark;--ink:#1a1c2c;--plum:#5d275d;--berry:#b13e53;--orange:#ef7d57;--sun:#ffcd75;--lime:#a7f070;--green:#38b764;--teal:#257179;--navy:#29366f;--blue:#3b5dc9;--sky:#41a6f6;--cyan:#73eff7;--white:#f4f4f4;--grey:#94b0c2;--slate:#566c86;--dark:#333c57;--px:"Galmuri11","Galmuri9",ui-monospace,monospace;--sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -58,7 +58,7 @@ button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px sol
 .pf{grid-area:pf;position:relative;border-radius:8px;overflow:hidden;background:var(--navy);border:4px solid var(--ink);box-shadow:inset 0 0 0 2px #ffffff22}
 #board{display:block;width:100%;height:560px;touch-action:pan-y;cursor:pointer}
 .racing #board{touch-action:none}
-.rank{position:absolute;left:6px;top:6px;margin:0;padding:4px 7px 4px 5px;list-style:none;background:#1a1c2ca6;border:2px solid var(--ink);border-radius:6px;font:11px/1.2 var(--px);pointer-events:none;min-width:92px;max-width:46%;transition:opacity .3s;text-shadow:1px 1px 0 var(--ink)}
+.rank{position:absolute;left:6px;top:6px;margin:0;padding:4px 7px 4px 5px;list-style:none;background:#1a1c2c8c;border:2px solid var(--ink);border-radius:6px;font:11px/1.2 var(--px);pointer-events:none;min-width:92px;max-width:46%;transition:opacity .3s;text-shadow:1px 1px 0 var(--ink)}
 .rank li{display:flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 0;color:#dfe6ff}
 .rank li i{flex:none;width:14px;height:14px;background-size:cover}
 .rank li b{flex:none;width:15px;text-align:right;color:var(--grey);font-weight:400}
@@ -230,7 +230,7 @@ h3.sub small{color:var(--grey);font-size:11px}
 </head>
 <body>
 <header class="top">
-  <div class="logo"><img class="mark" id="logoAv" alt=""><div><b>특수선 룰렛</b><small>PINBALL CLUB</small></div></div>
+  <div class="logo"><img class="mark" id="logoAv" alt=""><div><b>특수선 룰렛</b><small>MARBLE RACE</small></div></div>
   <div class="topr"><span class="sync" id="sync" hidden></span><button class="inst" id="instBtn" hidden>앱 설치</button></div>
 </header>
 <section class="hero">
@@ -239,10 +239,10 @@ h3.sub small{color:var(--grey);font-size:11px}
 </section>
 
 <main class="wrap">
-  <section class="cab" id="cab" aria-label="핀볼 머신">
+  <section class="cab" id="cab" aria-label="구슬 레이스">
     <div class="backbox" id="backbox"><canvas id="dmd" aria-label="전광판"></canvas></div>
     <div class="pf" id="pf">
-      <canvas id="board" aria-label="핀볼 보드. 화면을 꾹 누르고 있으면 빨리 감기"></canvas>
+      <canvas id="board" aria-label="구슬 레이스 코스. 화면을 꾹 누르고 있으면 빨리 감기"></canvas>
       <ol class="rank" id="rank" aria-live="off"></ol>
       <div class="hud"><span id="hCount">대기 0명</span><span id="hTime">00:00.0</span><span id="hSpd">1×</span></div>
       <div class="hint" id="hint">화면을 꾹 누르고 있으면 빨리 감기</div>
@@ -291,9 +291,8 @@ h3.sub small{color:var(--grey);font-size:11px}
       <h2>설정</h2>
       <div class="tg"><div><b>당첨자 주간 자동 제외</b><small>월~일 한 주 동안 당첨자는 게임에서 빠져요</small></div><button class="sw" role="switch" data-k="weekly" aria-label="당첨자 주간 자동 제외"></button></div>
       <div class="tg"><div><b>배경음악</b><small>레이스 중 칩튠, 결승 구간에서 빨라져요</small></div><button class="sw" role="switch" data-k="music" aria-label="배경음악"></button></div>
-      <div class="tg"><div><b>효과음</b><small>범퍼·플리퍼·흔들기·우승 팡파르</small></div><button class="sw" role="switch" data-k="sound" aria-label="효과음"></button></div>
+      <div class="tg"><div><b>효과음</b><small>구르는 소리·흔들기·우승 팡파르</small></div><button class="sw" role="switch" data-k="sound" aria-label="효과음"></button></div>
       <div class="tg"><div><b>결승 슬로모션</b><small>결승선 직전 슬로모션 + 줌</small></div><button class="sw" role="switch" data-k="slow" aria-label="결승 슬로모션"></button></div>
-      <div class="tg"><div><b>역전 이벤트</b><small>역풍·저중력·소용돌이·게이트 봉쇄</small></div><button class="sw" role="switch" data-k="events" aria-label="역전 이벤트"></button></div>
       <div class="tg"><div><b>진동</b><small>흔들기 때 진동 (지원 기기만)</small></div><button class="sw" role="switch" data-k="vib" aria-label="진동"></button></div>
     </section>
 
@@ -301,16 +300,16 @@ h3.sub small{color:var(--grey);font-size:11px}
       <h2>이렇게 진행돼요</h2>
       <ol class="rules">
         <li>출발 위치는 매 판 섞이고, 결과는 실제 충돌로만 정해져요. <b>결승선을 먼저 통과</b>한 크루가 당첨.</li>
-        <li>크루마다 <b>동물 캐릭터</b>가 있어요. 곰은 묵직하고 토끼는 흔들기에 잘 튀는 식으로 특성이 살짝씩 달라요(승률은 시뮬레이션으로 맞춤).</li>
-        <li><b>흔들기는 한 판에 3번</b>. 움직이는 모든 크루가 같이 튀어 올라요. 언제 쓰느냐가 승부!</li>
-        <li>맵은 범퍼 파크 → 레일 로드 → 핀 숲 → 스핀 존 → 결승. 선두가 35%·72% 지점을 지나면 <b>역전 이벤트</b>.</li>
+        <li>크루마다 <b>동물 캐릭터</b>가 있어요. 곰은 묵직하고 토끼는 흔들기에 잘 떠오르는 식으로 특성이 아주 살짝 달라요(승률은 시뮬레이션으로 맞춤).</li>
+        <li><b>흔들기는 한 판에 3번</b>. 굴러가는 크루가 모두 살짝 떠올랐다 떨어져요. 막혔을 때나 결승 직전에 쓰면 순위가 바뀌어요.</li>
+        <li>코스는 출발 깔때기 → 지그재그 경사로 → 핀 숲 → 물레방아 → 구불길 → 결승 깔때기. 돌발 효과 없이 <b>공이 코스를 따라 굴러 내려가기만</b> 해요.</li>
         <li>게임 밖에서 정한 당첨자는 <b>달력에서 날짜를 누르고 직접 추가</b>할 수 있어요.</li>
         <li>경기 중 화면을 <b>꾹 누르고 있으면 빨리 감기</b>, 손을 떼면 원래 속도. 결승 앞에서 접전이면 자동 슬로모션.</li>
       </ol>
     </section>
   </div>
 </main>
-<p class="foot">특수선 룰렛 · PINBALL CLUB v19 — 크루와 당첨 기록은 서버에 저장돼서, 앱을 연 모든 휴대폰에서 같이 보여요.</p>
+<p class="foot">특수선 룰렛 · MARBLE RACE v20 — 크루와 당첨 기록은 서버에 저장돼서, 앱을 연 모든 휴대폰에서 같이 보여요.</p>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="wName">
   <div class="card">
@@ -339,11 +338,15 @@ h3.sub small{color:var(--grey);font-size:11px}
     <div class="row"><button class="btn pri" id="iClose">확인</button></div>
   </div>
 </div>
-<script>/* ===== PinSim: 핀볼 레이스 물리 코어 (DOM 없음) ===== */
+<script>/* ===== PinSim: 구슬 레이스 물리 코어 (DOM 없음) =====
+   Marble Roulette 처럼 공이 코스를 따라 굴러 내려가기만 한다.
+   범퍼·플리퍼·돌발 이벤트 없음. 벽·핀은 거의 튕기지 않는다. */
 (function (root) {
 'use strict';
-const W = 1000, H = 5900, BR = 13, FINISH_Y = 5580, START_Y = 180, D = 900;
-const G = 1000, VMAX = 2400, BAND = 80;
+const W = 1000, H = 6160, BR = 13, FINISH_Y = 5820, START_Y = 180, D = 0;
+const G = 1000, VMAX = 1500, BAND = 80;
+// 부드러운 속도 제한: VSOFT 를 넘는 속도는 서서히 줄여서 자유낙하도 눈으로 따라갈 수 있게
+const VSOFT = 500, DRAG = 4;
 
 function rng32(seed) {
   let a = seed >>> 0;
@@ -356,95 +359,85 @@ function rng32(seed) {
 }
 
 /* ---------- 코스 ---------- */
+const WALL = { e: 0.12, f: 0.003 };
 function buildCourse() {
-  const C = { segs: [], circles: [], flippers: [], rotors: [], movers: [], polys: [], lanes: [], sections: [], locks: [] };
-  const seg = (ax, ay, bx, by, o) => { const s = Object.assign({ ax, ay, bx, by, r: 0, e: 0.42, f: 0.012, kind: 'wall', kick: 0, lit: 0, cool: 0 }, o || {}); C.segs.push(s); return s; };
-  const circ = (x, y, r, o) => { const c = Object.assign({ x, y, r, e: 0.5, kind: 'peg', kick: 0, lit: 0, cool: 0 }, o || {}); C.circles.push(c); return c; };
-  const poly = (pts, o) => {
+  const C = { segs: [], circles: [], flippers: [], rotors: [], movers: [], polys: [], lanes: [], rails: [], sections: [], locks: [] };
+  const seg = (ax, ay, bx, by, o) => { const s = Object.assign({ ax, ay, bx, by, r: 0, e: WALL.e, f: WALL.f, kind: 'wall' }, o || {}); C.segs.push(s); return s; };
+  const circ = (x, y, r, o) => { const c = Object.assign({ x, y, r, e: 0.22, f: 0.01, kind: 'peg' }, o || {}); C.circles.push(c); return c; };
+  const poly = pts => {
     C.polys.push({ pts });
     for (let i = 0; i < pts.length; i++) {
       const a = pts[i], b = pts[(i + 1) % pts.length];
       if ((a[0] <= 20 && b[0] <= 20) || (a[0] >= W - 20 && b[0] >= W - 20)) continue;
-      seg(a[0], a[1], b[0], b[1], { kind: 'edge', e: (o && o.e) || 0.4 });
+      seg(a[0], a[1], b[0], b[1], { kind: 'edge' });
     }
   };
-  const mirror = pts => pts.map(p => [W - p[0], p[1]]).reverse();
-  const along = (a, b, t0, t1) => [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0, a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];
-  const sling = (a, b, t0, t1, kick, both) => { const s = along(a, b, t0, t1); seg(s[0], s[1], s[2], s[3], { r: 3, kind: 'sling', kick, e: 0.5 }); if (both) seg(W - s[0], s[1], W - s[2], s[3], { r: 3, kind: 'sling', kick, e: 0.5 }); };
-  const flipperPair = (lx, rx, y, len) => {
-    C.flippers.push({ px: lx, py: y, s: 1, len, r: 8, rest: 0.5, up: -0.44, a: 0.5, w: 0, st: 'rest', hold: 0, cool: 0, pend: -1 });
-    C.flippers.push({ px: rx, py: y, s: -1, len, r: 8, rest: 0.5, up: -0.44, a: 0.5, w: 0, st: 'rest', hold: 0, cool: 0, pend: -1 });
-  };
-  const rotor = (cx, cy, n, len, r, w, a, big) => { C.rotors.push({ cx, cy, n, len, r, w, a, e: 0.48, big }); circ(cx, cy, big ? 16 : 12, { kind: 'hub' }); };
-  const bump = (x, y, r, kick) => circ(x, y, r, { kind: 'bumper', kick, e: 0.6 });
+  // 경사로: 공이 굴러가는 노란 판
+  const ramp = (ax, ay, bx, by) => { const s = seg(ax, ay, bx, by, { r: 6, kind: 'rail', e: 0.08, f: 0.0012 }); C.rails.push(s); return s; };
+  // 회전 막대 (Marble Roulette 의 물레방아)
+  const bar = (cx, cy, len, w, a) => { C.rotors.push({ cx, cy, n: 2, len, r: 6, w, a: a || 0, e: 0.15 }); circ(cx, cy, 9, { kind: 'hub' }); };
+  const fin = (x, y, ang) => { const l = 22, c = Math.cos(ang) * l, s = Math.sin(ang) * l; seg(x - c, y - s, x + c, y + s, { r: 4, kind: 'post', e: 0.15, f: 0.004 }); };
   const pegs = [];
-  const pegRows = (y0, y1, dy, dx, x0) => { for (let r = 0, y = y0; y <= y1; y += dy, r++) for (let x = x0 + (r % 2 ? dx / 2 : 0); x <= W - 40; x += dx) pegs.push([x, y]); };
+  const pegRows = (y0, y1, dy, dx, xa, xb) => { for (let r = 0, y = y0; y <= y1; y += dy, r++) for (let x = xa + (r % 2 ? dx / 2 : 0); x <= xb; x += dx) pegs.push([x, y]); };
 
   C.sections = [
-    { no: '01', name: 'BUMPER PARK', ko: '범퍼 파크', y0: 0, y1: 1500 },
-    { no: '02', name: 'RAIL ROAD', ko: '레일 로드', y0: 1500, y1: 2800 },
-    { no: '03', name: 'PIN FOREST', ko: '핀 숲', y0: 2800, y1: 2800 + D },
-    { no: '04', name: 'SPIN ZONE', ko: '스핀 존', y0: 2800 + D, y1: 4050 + D },
-    { no: '05', name: 'FINAL', ko: '결승', y0: 4050 + D, y1: H }
+    { no: '01', name: 'START', ko: '출발', y0: 0, y1: 720 },
+    { no: '02', name: 'ZIGZAG', ko: '지그재그', y0: 720, y1: 2080 },
+    { no: '03', name: 'PEGS', ko: '핀 숲', y0: 2080, y1: 3120 },
+    { no: '04', name: 'WHEELS', ko: '물레방아', y0: 3120, y1: 4220 },
+    { no: '05', name: 'SNAKE', ko: '구불길', y0: 4220, y1: 5240 },
+    { no: '06', name: 'GOAL', ko: '결승', y0: 5240, y1: H }
   ];
 
   seg(20, -60, 20, H, { kind: 'side' }); seg(W - 20, -60, W - 20, H, { kind: 'side' });
   seg(20, 24, W - 20, 24, { kind: 'top' }); seg(20, H - 20, W - 20, H - 20, { kind: 'floor' });
   C.gate = seg(20, START_Y, W - 20, START_Y, { r: 4, kind: 'gate', active: true });
 
-  /* 01 SKY DECK */
-  [250, 350, 450, 550, 650, 750].forEach(x => seg(x, 262, x, 322, { r: 5, e: 0.6, kind: 'post' }));
-  C.lanes = ['L', 'U', 'C', 'K', 'Y'].map((ch, i) => ({ x0: 250 + i * 100, x1: 350 + i * 100, ch, lit: 0 }));
-  seg(20, 360, 140, 440, { r: 4, e: 0.72, kind: 'rubber' }); seg(W - 20, 360, W - 140, 440, { r: 4, e: 0.72, kind: 'rubber' });
-  [[400, 540], [600, 540], [500, 660], [205, 620], [795, 620]].forEach(p => bump(p[0], p[1], 30, 780));
-  pegRows(790, 1060, 44, 64, 50);
-  const o1 = [[20, 1110], [190, 1330], [20, 1480]], is1 = [[500, 1150], [600, 1330], [500, 1440], [400, 1330]];
-  poly(o1); poly(mirror(o1)); poly(is1);
-  sling(o1[0], o1[1], 0.25, 0.72, 500, true);
-  sling(is1[0], is1[3], 0.3, 0.75, 480, true);
-  bump(500, 1092, 26, 700);
-  flipperPair(190, 400, 1330, 88); flipperPair(600, 810, 1330, 88);
-
-  /* 02 ENGINE ROOM */
-  rotor(200, 1640, 4, 70, 6, 2.4, 0); rotor(500, 1610, 4, 70, 6, -2.4, 0.4); rotor(800, 1640, 4, 70, 6, 2.4, 0.8);
-  for (let x = 100; x <= 900; x += 100) pegs.push([x, 1775]);
-  const rl = o => Object.assign({ r: 5, kind: 'rail', e: 0.3, f: 0.004 }, o || {});
-  C.rails = [
-    seg(20, 1860, 420, 1940, rl()), seg(W - 20, 1860, 580, 1940, rl()),
-    seg(500, 2010, 270, 2092, rl()), seg(500, 2010, 730, 2092, rl()),
-    seg(20, 2170, 430, 2250, rl()), seg(W - 20, 2170, 570, 2250, rl())
+  // 코스 바깥벽: 왼쪽 경계선 LB, 오른쪽 경계선 RB (그 바깥은 막힌 벽)
+  const LB = [
+    [20, 240], [20, 250], [385, 520], [385, 700], [170, 742], // 01 깔때기 → 통로
+    [170, 2040], [100, 2140],                                // 02 지그재그 → 넓어짐
+    [100, 3040], [150, 3160],                                // 03 핀 숲 → 살짝 좁아짐
+    [150, 4140], [450, 4300],                                // 04 물레방아 → 구불길 입구
+    [100, 4560], [500, 4860], [100, 5160],                   // 05 구불길 (좌 → 우 → 좌)
+    [100, 5300], [425, 5700], [425, 5880], [20, 5960]        // 06 결승 깔때기 → 출구
   ];
-  C.movers.push({ cy: 2390, cx0: 280, amp: 150, hl: 70, r: 7, period: 3.2, ph: 0, x: 280, vx: 0, e: 0.5 });
-  C.movers.push({ cy: 2390, cx0: 720, amp: 150, hl: 70, r: 7, period: 3.2, ph: Math.PI, x: 720, vx: 0, e: 0.5 });
-  pegRows(2480, 2660, 45, 70, 50);
+  const RB = [
+    [980, 240], [980, 250], [615, 520], [615, 700], [830, 742],
+    [830, 2040], [900, 2140],
+    [900, 3040], [850, 3160],
+    [850, 4140], [750, 4300],
+    [400, 4560], [800, 4860], [400, 5160],
+    [900, 5300], [575, 5700], [575, 5880], [980, 5960]
+  ];
+  poly(LB); poly(RB);
 
-  /* 03 PIN FOREST : 촘촘한 핀 숲 + 범퍼 2개 + 작은 회전체 */
-  pegRows(2790, 3070, 40, 56, 46);
-  bump(300, 3150, 28, 760); bump(700, 3150, 28, 760);
-  rotor(500, 3250, 3, 56, 6, 2.0, 0.3);
-  seg(20, 3190, 130, 3260, { r: 4, e: 0.72, kind: 'rubber' }); seg(W - 20, 3190, W - 130, 3260, { r: 4, e: 0.72, kind: 'rubber' });
-  pegRows(3340, 3620, 42, 60, 50);
+  /* 01 출발: 깔때기 가운데 작은 핀 */
+  circ(500, 625, 7);
 
-  /* 04 SPIN ZONE */
-  [[500, 2960], [380, 3070], [620, 3070], [500, 3180], [210, 3020], [790, 3020]].forEach(p => bump(p[0], p[1] + D, 30, 800));
-  circ(60, 3130 + D, 12, { kind: 'rubber', e: 0.85 }); circ(W - 60, 3130 + D, 12, { kind: 'rubber', e: 0.85 });
-  seg(20, 3250 + D, 140, 3320 + D, { r: 4, e: 0.72, kind: 'rubber' }); seg(W - 20, 3250 + D, W - 140, 3320 + D, { r: 4, e: 0.72, kind: 'rubber' });
-  rotor(500, 3450 + D, 2, 150, 8, 1.2, 0, true);
-  rotor(215, 3500 + D, 3, 58, 6, 2.2, 0); rotor(785, 3500 + D, 3, 58, 6, -2.2, 0.5);
-  pegRows(3270 + D, 3400 + D, 44, 64, 50);
-  pegRows(3640 + D, 3990 + D, 44, 60, 50);
+  /* 02 지그재그 경사로 6단 (좌우로 번갈아 굴러 내려감) */
+  for (let k = 0; k < 6; k++) { const y = 762 + k * 223; if (k % 2) ramp(830, y, 300, y + 120); else ramp(170, y, 700, y + 120); }
 
-  /* 05 FINAL : 넓은 깔때기 → 넓은 출구 하나 (출구 앞 플리퍼 없음) */
-  pegRows(4090 + D, 4200 + D, 45, 72, 56);
-  bump(350, 4290 + D, 26, 700); bump(650, 4290 + D, 26, 700);
-  const lo = [[20, 4330 + D], [425, 4560 + D], [425, 4720 + D], [20, 4800 + D]];
-  poly(lo); poly(mirror(lo));
+  /* 03 핀 숲 */
+  pegRows(2200, 2990, 62, 76, 136, 864);
+
+  /* 04 물레방아: 막대 4개 → 핀 → 막대 3개 → 비스듬한 날개 */
+  [250, 417, 583, 750].forEach((x, i) => bar(x, 3330, 62, i % 2 ? -4.2 : 4.2, i * 0.8));
+  pegRows(3450, 3510, 60, 84, 200, 800);
+  [333, 500, 667].forEach((x, i) => bar(x, 3640, 62, i % 2 ? 4.2 : -4.2, i * 1.1));
+  for (let x = 215; x <= 785; x += 95) fin(x, 3800, Math.PI / 4);
+  for (let x = 262; x <= 740; x += 95) fin(x, 3880, -Math.PI / 4);
+  pegRows(3990, 4110, 60, 80, 200, 800);
+
+  /* 05 구불길: 벽을 따라 미끄러지며 좌우로 세 번 꺾인다 (벽이 곧 코스) */
+
+  /* 06 결승: 핀 세 줄로 퍼뜨린 뒤 넓은 깔때기 → 출구 하나 */
+  pegRows(5330, 5470, 70, 84, 160, 840);
   C.exits = [[425, 575]];
-  C.locks = C.exits.map(e => seg(e[0], 4640 + D, e[1], 4640 + D, { r: 5, kind: 'lock', active: false }));
   C.lock = { active: false };
   C.finish = { y: FINISH_Y };
 
-  // 핀 배치: 공 하나가 끼일 틈이 생기면 제거
+  // 핀 배치: 공이 끼일 틈이 생기면 제거
   const clear = (x, y, pr) => {
     let m = 1e9;
     for (const s of C.segs) {
@@ -454,11 +447,11 @@ function buildCourse() {
     }
     for (const c of C.circles) m = Math.min(m, Math.hypot(x - c.x, y - c.y) - c.r - pr);
     for (const r of C.rotors) m = Math.min(m, Math.hypot(x - r.cx, y - r.cy) - r.len - r.r - pr);
-    for (const f of C.flippers) m = Math.min(m, Math.hypot(x - f.px, y - f.py) - f.len - f.r - pr);
-    for (const mv of C.movers) if (Math.abs(y - mv.cy) < 60) m = Math.min(m, Math.abs(y - mv.cy) - mv.r - pr);
     return m;
   };
-  for (const p of pegs) { const c = clear(p[0], p[1], 5); if (c > 2 * BR + 8) circ(p[0], p[1], 5, { kind: 'peg', e: 0.5 }); }
+  // 막힌 벽(다각형) 안쪽인지
+  const inside = (x, y) => C.polys.some(p => { let c = false; for (let i = 0, j = p.pts.length - 1; i < p.pts.length; j = i++) { const a = p.pts[i], b = p.pts[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; });
+  for (const p of pegs) { const c = clear(p[0], p[1], 6); if (c > 2 * BR + 2 && !inside(p[0], p[1])) circ(p[0], p[1], 6); }
 
   const nb = Math.ceil((H + 200) / BAND) + 1;
   C.segBands = Array.from({ length: nb }, () => []);
@@ -470,18 +463,18 @@ function buildCourse() {
   return C;
 }
 
-/* ---------- 캐릭터 특성 (살짝만) ----------
-   m 무게 · e 튕김 · f 마찰(미끄럼) · k 범퍼/슬링 반동 · g 중력 · u 흔들기 반응 · bb 공끼리 반발 */
+/* ---------- 캐릭터 특성 (아주 살짝) ----------
+   m 무게 · e 튕김 · f 마찰(클수록 경사로에서 느림) · u 흔들기 반응 · bb 공끼리 반발 */
 const TRAITS = {
-  ball:   { m: 1,    e: 1,    f: 1,    k: 1,    g: 1, lr: 1, u: 1,    bb: 0.85 },
-  cat:    { m: 0.95, e: 1.02, f: 1,    k: 1,    g: 1, lr: 1, u: 1.1,  bb: 0.85 },
-  dog:    { m: 1.05, e: 1,    f: 0.95, k: 0.98, g: 1, lr: 1, u: 1,    bb: 0.85 },
-  bear:   { m: 1.22, e: 0.97, f: 1.05, k: 1,    g: 1, lr: 1, u: 0.85, bb: 0.85 },
-  bunny:  { m: 0.9,  e: 1.03, f: 1,    k: 1,    g: 1, lr: 1, u: 1.35, bb: 0.85 },
-  frog:   { m: 1,    e: 0.9,  f: 1.2,  k: 1,    g: 1, lr: 1, u: 1.15, bb: 0.85 },
-  chick:  { m: 0.8,  e: 1,    f: 1,    k: 1.06, g: 1, lr: 1, u: 1.05, bb: 0.85 },
-  penguin:{ m: 1,    e: 1,    f: 0.86, k: 1,    g: 1, lr: 1, u: 1,    bb: 0.85 },
-  pig:    { m: 1.12, e: 0.98, f: 1,    k: 1.02, g: 1, lr: 1, u: 0.95, bb: 0.9 }
+  ball:   { m: 1,    e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
+  cat:    { m: 0.97, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 0.95,    bb: 0.15 },
+  dog:    { m: 1.03, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
+  bear:   { m: 1.2,  e: 0.9,  f: 1,    k: 1, g: 1, lr: 1, u: 0.9,  bb: 0.15 },
+  bunny:  { m: 0.92, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1.1,  bb: 0.15 },
+  frog:   { m: 1,    e: 0.8,  f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
+  chick:  { m: 0.92, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
+  penguin:{ m: 1,    e: 1,    f: 0.99, k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
+  pig:    { m: 1.08, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.18 }
 };
 
 /* ---------- 시뮬레이션 ---------- */
@@ -493,7 +486,7 @@ function createSim(names, seed, colors, chars) {
   const n = names.length;
   const order = names.map((_, i) => i);
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  const balls = names.map((name, i) => ({ i, name, color: colors ? colors[i] : null, x: 0, y: 0, vx: 0, vy: 0, done: false, rank: 0, ft: 0, cap: false, ign: 0, ax: 0, ay: 0, at: 0, warps: 0, ch: (chars && TRAITS[chars[i]]) ? chars[i] : 'ball', r: BR, puffT: 0, hitT: -9 }));
+  const balls = names.map((name, i) => ({ i, name, color: colors ? colors[i] : null, x: 0, y: 0, vx: 0, vy: 0, done: false, rank: 0, ft: 0, cap: false, ax: 0, ay: 0, at: 0, ch: (chars && TRAITS[chars[i]]) ? chars[i] : 'ball', r: BR, hitT: -9 }));
   balls.forEach(b => { b.t = TRAITS[b.ch]; });
   const rows = n > 30 ? 2 : 1, per = Math.ceil(n / rows);
   order.forEach((bi, k) => {
@@ -507,14 +500,9 @@ function createSim(names, seed, colors, chars) {
 
   const sim = {
     C, balls, out, W, H, BR, FINISH_Y, START_Y,
-    t: 0, raceT: 0, open: false, gMul: 1, gT: 0, wind: 0, windT: 0, vortex: null, tiltT: 0,
-    finished: [], winner: null, stats: { unstick: 0, escape: 0, warp: 0, capture: 0, bumper: 0, flip: 0 },
-    lanesDone: false
+    t: 0, raceT: 0, open: false, gMul: 1, wind: 0, vortex: null, tiltT: 0, plan: [],
+    finished: [], winner: null, stats: { unstick: 0, escape: 0 }
   };
-  const pick = a => a[Math.floor(rnd() * a.length)];
-  const ev1 = pick(['wind', 'lowg', 'vortex']);
-  const ev2 = pick(['gatelock', 'gatelock', 'vortex', 'lowg', 'wind'].filter(k => k !== ev1));
-  sim.plan = [{ at: 0.34, kind: ev1, done: false }, { at: ev2 === 'gatelock' ? 0.88 : 0.72, kind: ev2, done: false }];
 
   let HNX = 0, HNY = 0, HV = 0;
   function hitSeg(b, ax, ay, bx, by, r, e, f, vsx, vsy) {
@@ -543,29 +531,12 @@ function createSim(names, seed, colors, chars) {
     const rvx = b.vx - vsx, rvy = b.vy - vsy, vn = rvx * nx + rvy * ny;
     HNX = nx; HNY = ny; HV = vn;
     if (vn < 0) {
-      const ee = vn > -50 ? 0 : Math.min(0.95, e * b.t.e);
-      if (vn < -260) b.hitT = sim.t;
+      const ee = vn > -80 ? 0 : Math.min(0.6, e * b.t.e);
+      if (vn < -300) b.hitT = sim.t;
       let nvx = rvx - (1 + ee) * vn * nx, nvy = rvy - (1 + ee) * vn * ny;
       const tx = -ny, ty = nx, vt = nvx * tx + nvy * ty, ff = Math.min(0.5, f * b.t.f);
       nvx -= tx * vt * ff; nvy -= ty * vt * ff;
       b.vx = nvx + vsx; b.vy = nvy + vsy;
-    }
-  }
-
-  function kinematics(h) {
-    const dead = sim.tiltT > 0;
-    for (const f of C.flippers) {
-      if (dead && (f.st === 'up' || f.st === 'hold')) f.st = 'down';
-      if (f.st === 'up') { f.w = -24; f.a += f.w * h; if (f.a <= f.up) { f.a = f.up; f.st = 'hold'; f.hold = 0.14 + rnd() * 0.08; f.w = 0; } }
-      else if (f.st === 'hold') { f.w = 0; f.hold -= h; if (f.hold <= 0) f.st = 'down'; }
-      else if (f.st === 'down') { f.w = 11; f.a += f.w * h; if (f.a >= f.rest) { f.a = f.rest; f.w = 0; f.st = 'rest'; f.cool = 0.22 + rnd() * 0.3; } }
-      else { f.w = 0; f.cool -= h; if (f.pend >= 0) { f.pend -= h; if (f.pend < 0 && !dead) { f.st = 'up'; sim.stats.flip++; emit('flip', { x: f.px, y: f.py }); } } }
-    }
-    for (const r of C.rotors) r.a += r.w * h;
-    for (const m of C.movers) {
-      const ph = (sim.t / m.period) * Math.PI * 2 + m.ph;
-      m.x = m.cx0 + m.amp * Math.sin(ph);
-      m.vx = m.amp * Math.cos(ph) * Math.PI * 2 / m.period;
     }
   }
 
@@ -575,73 +546,38 @@ function createSim(names, seed, colors, chars) {
     for (let k = 0; k < sl.length; k++) {
       const s = sl[k];
       if (s.active === false) continue;
-      if (hitSeg(b, s.ax, s.ay, s.bx, s.by, s.r, s.e, s.f, 0, 0)) {
-        if (s.kick && s.cool <= 0 && sim.tiltT <= 0 && HV < -40) {
-          b.vx += HNX * s.kick * b.t.k; b.vy += HNY * s.kick * b.t.k; s.cool = 0.12; s.lit = 1;
-          emit('sling', { x: b.x, y: b.y, b });
-        } else if (s.kind === 'rail' && HV < -260) emit('clack', { x: b.x, y: b.y });
-      }
+      hitSeg(b, s.ax, s.ay, s.bx, s.by, s.r, s.e, s.f, 0, 0);
     }
     const cl = C.circBands[band];
     for (let k = 0; k < cl.length; k++) {
       const c = cl[k];
-      if (hitCirc(b, c.x, c.y, c.r, c.e, 0.01)) {
-        if (c.kick && sim.tiltT <= 0) {
-          const vo = b.vx * HNX + b.vy * HNY;
-          if (vo < c.kick * b.t.k) { const kk = (c.kick * b.t.k - vo) * (0.92 + rnd() * 0.16); b.vx += HNX * kk; b.vy += HNY * kk; }
-          if (b.t.puff) b.puffT = 0.7;
-          if (c.cool <= 0) { c.lit = 1; c.cool = 0.05; sim.stats.bumper++; emit('bumper', { x: c.x, y: c.y, c, b }); }
-        } else if (c.kind === 'peg' && HV < -380 && rnd() < 0.25) emit('tick', { x: c.x, y: c.y });
-      }
-    }
-    for (const f of C.flippers) {
-      if (Math.abs(b.y - f.py) > f.len + 40 || Math.abs(b.x - f.px) > f.len + 40) continue;
-      const ca = Math.cos(f.a), sa = Math.sin(f.a);
-      const tx = f.px + f.s * ca * f.len, ty = f.py + sa * f.len;
-      // 접촉점 표면 속도 = w * dP/da
-      const abx = tx - f.px, aby = ty - f.py, L2 = abx * abx + aby * aby;
-      let t = ((b.x - f.px) * abx + (b.y - f.py) * aby) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t;
-      const d = t * f.len;
-      const vsx = f.w * d * (-f.s * sa), vsy = f.w * d * ca;
-      if (hitSeg(b, f.px, f.py, tx, ty, f.r, f.w < 0 ? 0.55 : 0.32, 0.01, vsx, vsy) && f.w < 0) b.flipHit = 1;
+      if (hitCirc(b, c.x, c.y, c.r, c.e, c.f) && c.kind === 'peg' && HV < -420 && rnd() < 0.2) emit('tick', { x: c.x, y: c.y });
     }
     for (const r of C.rotors) {
       if (Math.abs(b.y - r.cy) > r.len + 30 || Math.abs(b.x - r.cx) > r.len + 30) continue;
       for (let k = 0; k < r.n; k++) {
         const an = r.a + k * Math.PI * 2 / r.n;
         const tx = r.cx + Math.cos(an) * r.len, ty = r.cy + Math.sin(an) * r.len;
-        // 접촉점 추정 후 속도
         const abx = tx - r.cx, aby = ty - r.cy, L2 = abx * abx + aby * aby;
         let t = ((b.x - r.cx) * abx + (b.y - r.cy) * aby) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t;
         const qx = r.cx + abx * t, qy = r.cy + aby * t;
         hitSeg(b, r.cx, r.cy, tx, ty, r.r, r.e, 0.01, -r.w * (qy - r.cy), r.w * (qx - r.cx));
       }
     }
-    for (const m of C.movers) {
-      if (Math.abs(b.y - m.cy) > 30) continue;
-      hitSeg(b, m.x - m.hl, m.cy, m.x + m.hl, m.cy, m.r, m.e, 0.01, m.vx, 0);
-    }
   }
 
   function substep(h) {
     sim.t += h;
-    kinematics(h);
-    const g = G * sim.gMul;
-    const vx = sim.vortex;
+    for (const r of C.rotors) r.a += r.w * h;
     for (const b of balls) {
       if (b.cap) continue;
-      let axx = sim.wind, ayy = g * b.t.g;
-      if (vx && !b.done) {
-        const dx = b.x - vx.x, dy = b.y - vx.y, d = Math.hypot(dx, dy);
-        if (d < vx.R && d > 1) { const k = 1 - d / vx.R; axx += (-dy / d) * vx.tan * k - dx / d * vx.pull * k; ayy += (dx / d) * vx.tan * k - dy / d * vx.pull * k; }
-      }
-      b.vx += axx * h; b.vy += ayy * h;
+      b.vy += G * h;
       const sp2 = b.vx * b.vx + b.vy * b.vy;
-      if (sp2 > VMAX * VMAX) { const k = VMAX / Math.sqrt(sp2); b.vx *= k; b.vy *= k; }
+      if (sp2 > VSOFT * VSOFT) { const sp = Math.sqrt(sp2), k = Math.max(VSOFT, Math.min(VMAX, sp - DRAG * h * (sp - VSOFT))) / sp; b.vx *= k; b.vy *= k; }
       b.x += b.vx * h; b.y += b.vy * h;
     }
     for (const b of balls) if (!b.cap) collide(b);
-    // 공-공
+    // 공-공: 거의 튕기지 않고 밀어내기만
     for (let i = 0; i < n; i++) {
       const a = balls[i]; if (a.cap) continue;
       for (let j = i + 1; j < n; j++) {
@@ -655,9 +591,9 @@ function createSim(names, seed, colors, chars) {
         a.x -= nx * ov * ia / isum; a.y -= ny * ov * ia / isum; b.x += nx * ov * ib / isum; b.y += ny * ov * ib / isum;
         const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
         if (rv < 0) {
-          const jj = -(1 + (rv < -60 ? Math.max(a.t.bb, b.t.bb) : 0)) * rv / isum;
+          const jj = -(1 + (rv < -80 ? Math.max(a.t.bb, b.t.bb) : 0)) * rv / isum;
           a.vx -= jj * ia * nx; a.vy -= jj * ia * ny; b.vx += jj * ib * nx; b.vy += jj * ib * ny;
-          if (rv < -260) { a.hitT = sim.t; b.hitT = sim.t; if (rv < -520 && sim.t - (a.bt || 0) > 2 && sim.t - (b.bt || 0) > 2) { a.bt = b.bt = sim.t; emit('clash', { a, b }); } }
+          if (rv < -300) { a.hitT = sim.t; b.hitT = sim.t; }
         }
       }
     }
@@ -668,7 +604,6 @@ function createSim(names, seed, colors, chars) {
     for (const b of balls) {
       if (b.cap || b.done) continue;
       if (b.x < 14 || b.x > W - 14 || b.y < 18 || b.y > H) { sim.stats.escape++; b.x = Math.max(40, Math.min(W - 40, b.x)); b.y = Math.max(40, Math.min(H - 60, b.y)); b.vx = 0; b.vy = 0; }
-      if (!sim.lanesDone && b.y > 276 && b.y < 300) for (const l of C.lanes) if (!l.lit && b.x > l.x0 && b.x < l.x1) { l.lit = 1; emit('lane', { l }); if (C.lanes.every(q => q.lit)) { sim.lanesDone = true; emit('lanes'); } }
       if (b.y > FINISH_Y) {
         b.done = true; b.ft = sim.raceT; sim.finished.push(b); b.rank = sim.finished.length;
         if (!sim.winner) sim.winner = b;
@@ -682,66 +617,31 @@ function createSim(names, seed, colors, chars) {
   sim.progress = () => { const L = sim.leader(); return L ? Math.max(0, Math.min(1, (L.y - START_Y) / (FINISH_Y - START_Y))) : 1; };
   sim.openGate = () => { sim.open = true; C.gate.active = false; balls.forEach(b => { b.at = sim.t; b.ax = b.x; b.ay = b.y; }); emit('go'); };
 
-  /* 흔들기: 움직이는 모든 공에 같은 방향 충격 (공마다 약간 랜덤) */
+  /* 흔들기: 달리는 공 모두를 살짝 위로 띄우고 좌우로 조금 흩뜨린다 */
   sim.shake = (dir, power) => {
-    const v = dir === 'L' ? [-1, -0.5] : dir === 'R' ? [1, -0.5] : [0, -1];
-    const l = Math.hypot(v[0], v[1]); v[0] /= l; v[1] /= l;
-    const base = 600 * (power || 1);
+    const base = 300 * (power || 1);
     for (const b of balls) {
-      if (b.done) continue;
-      if (b.cap) continue;
-      const j = (rnd() - 0.5) * 0.45, m = base * (dir === 'U' ? b.t.u : b.t.lr) * (0.8 + rnd() * 0.4);
-      const c = Math.cos(j), s = Math.sin(j);
-      b.vx += (v[0] * c - v[1] * s) * m; b.vy += (v[0] * s + v[1] * c) * m;
+      if (b.done || b.cap) continue;
+      const m = base * b.t.u * (0.8 + rnd() * 0.4);
+      b.vy -= m; b.vx += (rnd() - 0.5) * m * 0.9;
     }
     emit('shake', { dir });
   };
-  sim.tilt = (sec) => { sim.tiltT = sec; emit('tilt'); };
-
-  function runEvent(kind) {
-    const L = sim.leader(); if (!L) return;
-    if (kind === 'wind') { sim.wind = (rnd() < 0.5 ? -1 : 1) * 1150; sim.windT = 2.6; emit('event', { kind, dir: sim.wind > 0 ? 'R' : 'L' }); }
-    else if (kind === 'lowg') { sim.gMul = 0.26; sim.gT = 3.0; emit('event', { kind }); }
-    else if (kind === 'vortex') { sim.vortex = { x: Math.max(260, Math.min(W - 260, L.x)), y: Math.min(L.y + 240, 4230 + D), R: 240, tan: 2600, pull: 700, t: 3.2 }; emit('event', { kind, x: sim.vortex.x, y: sim.vortex.y }); }
-    else if (kind === 'gatelock') { C.lock.active = true; C.locks.forEach(l => l.active = true); sim.lockT = 4.0; emit('event', { kind }); }
-  }
 
   sim.step = (dt) => {
     const SUB = 8, h = dt / SUB;
     for (let k = 0; k < SUB; k++) substep(h);
-    if (sim.open) sim.raceT += dt;
-    // 플리퍼 자동 감지
-    for (const f of C.flippers) {
-      if (f.st !== 'rest' || f.cool > 0 || f.pend >= 0 || sim.tiltT > 0) continue;
-      const tx = f.px + f.s * Math.cos(f.a) * f.len, ty = f.py + Math.sin(f.a) * f.len;
-      for (const b of balls) {
-        if (b.cap || b.done) continue;
-        if (Math.abs(b.y - f.py) > 110) continue;
-        const abx = tx - f.px, aby = ty - f.py;
-        let t = ((b.x - f.px) * abx + (b.y - f.py) * aby) / (abx * abx + aby * aby); t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const d = Math.hypot(b.x - f.px - abx * t, b.y - f.py - aby * t);
-        if (d < BR + f.r + 12 && b.y < f.py + aby * t + 4) { f.pend = 0.02 + rnd() * 0.13; break; }
-      }
-    }
-    for (const b of balls) { if (b.puffT > 0) { b.puffT -= dt; b.r = b.puffT > 0 ? BR * 1.28 : BR; } }
-    for (const s of C.segs) { if (s.cool > 0) s.cool -= dt; if (s.lit > 0) s.lit = Math.max(0, s.lit - dt * 3); }
-    for (const c of C.circles) { if (c.cool > 0) c.cool -= dt; if (c.lit > 0) c.lit = Math.max(0, c.lit - dt * 3.5); }
-    if (sim.tiltT > 0) { sim.tiltT -= dt; if (sim.tiltT <= 0) emit('tiltEnd'); }
-    if (sim.windT > 0) { sim.windT -= dt; if (sim.windT <= 0) { sim.wind = 0; emit('eventEnd', { kind: 'wind' }); } }
-    if (sim.gT > 0) { sim.gT -= dt; if (sim.gT <= 0) { sim.gMul = 1; emit('eventEnd', { kind: 'lowg' }); } }
-    if (sim.vortex) { sim.vortex.t -= dt; if (sim.vortex.t <= 0) { sim.vortex = null; emit('eventEnd', { kind: 'vortex' }); } }
-    if (sim.lockT > 0) { sim.lockT -= dt; if (sim.lockT <= 0) { C.lock.active = false; C.locks.forEach(l => l.active = false); emit('eventEnd', { kind: 'gatelock' }); } }
     if (sim.open) {
-      // 끼임 방지
+      sim.raceT += dt;
+      // 끼임 방지: 3.5초 동안 거의 안 움직이면 살짝 띄워 준다
       for (const b of balls) {
         if (b.done || b.cap) { b.ax = b.x; b.ay = b.y; b.at = sim.t; continue; }
         if (Math.abs(b.x - b.ax) + Math.abs(b.y - b.ay) > 26) { b.ax = b.x; b.ay = b.y; b.at = sim.t; }
-        else if (sim.t - b.at > (C.lock.active ? 9 : 2.6)) {
-          b.vx = (rnd() - 0.5) * 520; b.vy = -380 - rnd() * 320; b.ax = b.x; b.ay = b.y; b.at = sim.t;
+        else if (sim.t - b.at > 3.5) {
+          b.vx = (rnd() - 0.5) * 260; b.vy = -220 - rnd() * 120; b.ax = b.x; b.ay = b.y; b.at = sim.t;
           sim.stats.unstick++; emit('unstick', { x: b.x, y: b.y });
         }
       }
-      if (!sim.winner) { const p = sim.progress(); for (const e of sim.plan) if (!e.done && p >= e.at) { e.done = true; runEvent(e.kind); } }
     }
   };
   sim.allDone = () => sim.finished.length === n;
@@ -774,7 +674,7 @@ if (!members) {
   try { const old = JSON.parse(localStorage.getItem('pin15:roster') || '[]'); old.forEach(m => members.push({ id: uid(), name: m.name, on: m.on !== false })); } catch (e) {}
 }
 let records = store.get('records', []);
-let settings = Object.assign({ weekly: true, slow: true, events: true, sound: true, vib: true, music: true }, store.get('settings', {}));
+let settings = Object.assign({ weekly: true, slow: true, sound: true, vib: true, music: true }, store.get('settings', {}));
 const saveMembers = () => store.set('members', members);
 const saveRecords = () => store.set('records', records);
 /* 앱 이전 버전(캘린더 스크린샷)에서 옮겨온 기존 당첨 기록 — 시각·인원 수는 원본에 없어 비워 둠 */
@@ -906,7 +806,7 @@ function dmdDefault(now) {
     const k = Math.floor(now / 2400) % 4;
     if (k === 0) dLine('특수선 룰렛', 30, 19, 'center', 0, now, 0);
     else if (k === 3) { const c = champ(); if (c) { dLine('운왕 LUCK KING', 18, 10, 'center', 0, now, 0); dLine(`${c.name} · ${c.c}회 당첨`, 14, 27.5, 'center', 0, now, 0); } else dLine('PRESS START', 26, 19, 'center', 0, now, 0); }
-    else if (k === 1) { dLine('PINBALL CLUB', 18, 10, 'center', 0, now, 0); dLine(`이번 주 제외 ${weekWinners().size}명`, 14, 27.5, 'center', 0, now, 0); }
+    else if (k === 1) { dLine('MARBLE RACE', 18, 10, 'center', 0, now, 0); dLine(`이번 주 제외 ${weekWinners().size}명`, 14, 27.5, 'center', 0, now, 0); }
     else { dLine('PRESS START', 18, 10, 'center', 0, now, 0); dLine(`이번 게임 ${eligible().length}명`, 14, 27.5, 'center', 0, now, 0); }
   } else if (G.state === 'count') {
     dLine(G.countLabel, 32, 19, 'center', 0, now, 0);
@@ -932,7 +832,7 @@ const G = {
   lastShake: -9999, shakes: SHAKES, tilt: 0, danger: false, idleKey: '',
   parts: [], pops: [], toasts: [], trails: [], banner: null, secIdx: -1, finalOn: false, flashAll: 0, bubbles: [], caps: [], lastLead: null, leadAt: 0, closeDone: false, rank10: null
 };
-window.__pin = G; window.__view = () => ({ x: cam.x, y: cam.y, vw: cam.vw, cssW, cssH });
+window.__pin = G; window.__view = () => ({ x: cam.x, y: cam.y, vw: cam.vw, cssW, cssH }); window.__cache = () => cache;
 
 function layout() {
   const land = window.matchMedia('(orientation: landscape) and (min-width: 700px)').matches;
@@ -944,7 +844,7 @@ function layout() {
   const changed = Math.abs(w - cssW) > 1 || Math.abs(h - cssH) > 1 || !cache;
   cssW = w; cssH = h; cv.style.height = h + 'px';
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-  VMIN = Math.min(W, cssW / 0.74); VMAX = Math.min(W, Math.max(VMIN, cssW / 0.5));
+  VMIN = Math.min(W, cssW / 0.62); VMAX = Math.min(W, Math.max(VMIN, cssW / 0.45));
   KMAX = cssW / Math.max(380, VMIN * 0.7);
   dmdLayout();
   if (changed) buildCache();
@@ -953,17 +853,9 @@ function layout() {
 /* ---- 인서트(플레이필드 조명) ---- */
 const INS = [];
 function addIns(x, y, kind, col, ang, grp, label, idx) { INS.push({ x, y, kind, col, ang: ang || 0, grp, label, idx: idx || 0, i: INS.length }); }
-COURSE.lanes.forEach((l, i) => addIns((l.x0 + l.x1) / 2, 352, 'letter', '#ffcd75', 0, 'lane' + i, l.ch));
-[714, 738].forEach(y => addIns(W / 2, y, 'chev', '#73eff7', Math.PI / 2, 'chase'));
 COURSE.rails.forEach((s, ri) => {
   const a = Math.atan2(s.by - s.ay, s.bx - s.ax); let nx = Math.sin(a), ny = -Math.cos(a); if (ny > 0) { nx = -nx; ny = -ny; }
-  [0.25, 0.5, 0.75].forEach((t, k) => addIns(s.ax + (s.bx - s.ax) * t + nx * 18, s.ay + (s.by - s.ay) * t + ny * 18, 'chev', '#ffcd75', a, 'rail', null, ri * 3 + k));
-});
-[[60, 3560 + P.D], [W - 60, 3560 + P.D], [60, 3590 + P.D], [W - 60, 3590 + P.D]].forEach(p => addIns(p[0], p[1], 'chev', '#73eff7', Math.PI / 2, 'chase'));
-COURSE.exits.forEach((e, ei) => {
-  const cx = (e[0] + e[1]) / 2;
-  for (let k = -1; k <= 1; k++) addIns(cx + k * 25, 4440 + P.D, 'dot', '#ef7d57', 0, 'final', null, ei * 3 + k + 1);
-  for (let y = 4640 + P.D, k = 0; y < 4700 + P.D; y += 13, k++) { addIns(e[0] + 7, y, 'dot', '#ffffff', 0, 'fin', null, k); addIns(e[1] - 7, y, 'dot', '#ffffff', 0, 'fin', null, k); }
+  [0.25, 0.5, 0.75].forEach((t, k) => addIns(s.ax + (s.bx - s.ax) * t + nx * 22, s.ay + (s.by - s.ay) * t + ny * 22, 'chev', '#ffcd75', a, 'rail', null, ri * 3 + k));
 });
 function insShape(g, n) {
   if (n.kind === 'letter') { g.beginPath(); g.arc(n.x, n.y, 15, 0, Math.PI * 2); g.fill(); }
@@ -977,14 +869,14 @@ function insShape(g, n) {
 /* ================= 크루 캐릭터 ================= */
 const INK = '#1a1c2c';
 const CHARS = {
-  cat:     { name: '고양이', tag: '사뿐사뿐 잘 튐', d: '튕김 살짝 ↑ · 흔들기 반응 ↑' },
-  dog:     { name: '강아지', tag: '레일에서 쭉쭉', d: '미끄럼 ↑ · 범퍼 반동 살짝 ↓' },
+  cat:     { name: '고양이', tag: '사뿐사뿐 착지', d: '조금 가벼움 · 흔들기 살짝 ↓' },
+  dog:     { name: '강아지', tag: '꾸준히 굴러감', d: '조금 무거움' },
   bear:    { name: '곰', tag: '묵직하게 밀고 감', d: '무게 ↑ · 흔들기 반응 ↓' },
-  bunny:   { name: '토끼', tag: '흔들면 높이 점프', d: '흔들기 반응 ↑↑ · 가벼움' },
-  frog:    { name: '개구리', tag: '끈적한 발바닥', d: '튕김 ↓ · 마찰 ↑ · 흔들기 ↑' },
-  chick:   { name: '병아리', tag: '가볍게 통통', d: '가벼움 ↑ · 범퍼 반동 ↑' },
-  penguin: { name: '펭귄', tag: '배로 미끄러지기', d: '미끄럼 ↑↑ · 흔들기 살짝 ↓' },
-  pig:     { name: '돼지', tag: '범퍼에 통통', d: '범퍼 반동 ↑ · 부딪히면 밀어냄' }
+  bunny:   { name: '토끼', tag: '흔들면 높이 점프', d: '흔들기 반응 ↑ · 가벼움' },
+  frog:    { name: '개구리', tag: '끈적한 발바닥', d: '잘 안 튐' },
+  chick:   { name: '병아리', tag: '가볍게 통통', d: '가벼움 ↑ · 잘 밀려남' },
+  penguin: { name: '펭귄', tag: '배로 미끄러지기', d: '경사로에서 아주 살짝 빠름' },
+  pig:     { name: '돼지', tag: '부딪히면 밀어냄', d: '무게 ↑ · 공끼리 반동 ↑' }
 };
 const CH_KEYS = Object.keys(CHARS);
 const memberCh = m => (m && CHARS[m.ch]) ? m.ch : CH_KEYS[Math.max(0, members.indexOf(m)) % CH_KEYS.length];
@@ -1048,7 +940,7 @@ const memberAv = (m, px) => { const i = members.indexOf(m); return avatar(member
 const recAv = (r, px) => { const m = memberById(r.mid); return m ? memberAv(m, px) : avatar('cat', '#94b0c2', px); };
 
 /* ---- 정적 레이어 캐시 (인디 팔레트) ---- */
-const SEC_COL = ['#29366f', '#5d275d', '#257179', '#333c57', '#b13e53'], SEC_COL2 = ['#3b5dc9', '#8a3c86', '#38b764', '#566c86', '#ef7d57'];
+const SEC_COL = ['#29366f', '#5d275d', '#257179', '#333c57', '#41365e', '#b13e53'], SEC_COL2 = ['#3b5dc9', '#8a3c86', '#38b764', '#566c86', '#6b5a9a', '#ef7d57'];
 const PXF = '"Galmuri11","Galmuri9",monospace';
 function buildCache() {
   KC = Math.min(2, dpr * KMAX, Math.sqrt(9e6 / (W * H)));
@@ -1067,24 +959,14 @@ function paintStatic(g) {
   C.sections.forEach((s, i) => { if (!i) return; g.fillStyle = SEC_COL[i - 1]; for (let k = 0; k < 3; k++) for (let x = 0, c = 0; x < W; x += 8, c++) if ((c + k) % (k + 2) !== 0) g.fillRect(x, s.y0 + k * 8, 8, 8); });
   // 점 격자
   g.fillStyle = 'rgba(255,255,255,.07)'; for (let y = 40; y < H; y += 40) for (let x = 40; x < W; x += 40) g.fillRect(x - 1, y - 1, 3, 3);
-  // 01 별
-  for (let k = 0; k < 120; k++) { const x = 30 + rnd() * (W - 60), y = 30 + rnd() * 1440, s = rnd() < 0.2 ? 6 : 3; g.fillStyle = rnd() < 0.5 ? 'rgba(255,205,117,.55)' : 'rgba(244,244,244,.4)'; g.fillRect(x, y, s, s); if (s > 3) { g.fillRect(x - 3, y + 1.5, 12, 3); g.fillRect(x + 1.5, y - 3, 3, 12); } }
-  // 02 톱니
-  const gear = (x, y, R, n) => { g.beginPath(); for (let k = 0; k <= n * 2; k++) { const a = k / (n * 2) * Math.PI * 2, rr = k % 2 ? R : R * 0.84; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.stroke(); g.beginPath(); g.arc(x, y, R * 0.35, 0, 7); g.stroke(); };
-  g.strokeStyle = SEC_COL2[1]; g.lineWidth = 6; C.rotors.filter(r => r.cy > 1500 && r.cy < 2800).forEach(r => gear(r.cx, r.cy, 104, 12));
-  // 03 픽셀 나무
-  for (let k = 0; k < 26; k++) { const x = 40 + rnd() * (W - 80), y = 2850 + rnd() * (P.D - 120); g.fillStyle = 'rgba(56,183,100,.35)'; for (let j = 0; j < 3; j++) { const w = 36 - j * 10; g.fillRect(x - w / 2, y + j * -14, w, 14); } g.fillStyle = 'rgba(26,28,44,.35)'; g.fillRect(x - 4, y + 14, 8, 12); }
-  // 04 동심원
-  g.strokeStyle = SEC_COL2[3]; g.lineWidth = 8; for (let r = 200; r < 640; r += 70) ring(g, W / 2, 3450 + P.D, r);
-  // 05 체크 띠
-  for (let x = 20, k = 0; x < W - 20; x += 20, k++) { g.fillStyle = k % 2 ? '#1a1c2c' : '#ffcd75'; g.fillRect(x, 4056 + P.D, 20, 10); g.fillStyle = k % 2 ? '#ffcd75' : '#1a1c2c'; g.fillRect(x, 4066 + P.D, 20, 10); }
+  // 물레방아 회전 범위 표시
+  g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 4; C.rotors.forEach(r => ring(g, r.cx, r.cy, r.len + 10));
   // 구역 번호
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  [[0, 930], [1, 2580], [2, 3290], [3, 3780 + P.D], [4, 4170 + P.D]].forEach(([i, y]) => {
+  [[0, 400], [1, 1100], [2, 2600], [3, 3500], [4, 4700], [5, 5560]].forEach(([i, y]) => {
     const s = C.sections[i];
-    g.fillStyle = 'rgba(26,28,44,.35)'; g.font = `700 168px ${PXF}`; g.fillText(s.no, W / 2 + 8, y + 8);
-    g.fillStyle = 'rgba(255,255,255,.09)'; g.fillText(s.no, W / 2, y);
-    g.fillStyle = 'rgba(255,255,255,.16)'; g.font = `36px ${PXF}`; g.fillText(s.name + ' · ' + s.ko, W / 2, y + 108);
+    g.fillStyle = 'rgba(255,255,255,.07)'; g.font = `700 140px ${PXF}`; g.fillText(s.no, W / 2, y);
+    g.fillStyle = 'rgba(255,255,255,.14)'; g.font = `34px ${PXF}`; g.fillText(s.name + ' · ' + s.ko, W / 2, y + 92);
   });
   g.fillStyle = INK; g.fillRect(0, 0, 20, H); g.fillRect(W - 20, 0, 20, H); g.fillRect(0, 0, W, 24);
   for (const p of C.polys) {
@@ -1104,15 +986,12 @@ function paintStatic(g) {
   }
   for (const c of C.circles) {
     if (c.kind === 'peg') { g.fillStyle = INK; disk(g, c.x + 1.5, c.y + 2, c.r + 1.6); disk(g, c.x, c.y, c.r + 1.6); g.fillStyle = '#f4f4f4'; disk(g, c.x, c.y, c.r); }
-    else if (c.kind === 'bumper') { g.fillStyle = INK; disk(g, c.x + 3, c.y + 5, c.r + 9); disk(g, c.x, c.y, c.r + 9); g.fillStyle = '#f4f4f4'; disk(g, c.x, c.y, c.r + 6); g.fillStyle = INK; disk(g, c.x, c.y, c.r + 2); }
     else if (c.kind === 'hub') { g.fillStyle = INK; disk(g, c.x, c.y, c.r + 3); }
     else if (c.kind === 'post' || c.kind === 'rubber') { g.fillStyle = INK; disk(g, c.x, c.y, c.r + 3); g.fillStyle = '#a7f070'; disk(g, c.x, c.y, c.r); g.fillStyle = INK; disk(g, c.x, c.y, c.r * 0.35); }
   }
   for (const n of INS) { g.fillStyle = 'rgba(26,28,44,.55)'; insShape(g, n); if (n.label) { g.fillStyle = 'rgba(244,244,244,.35)'; g.font = `700 18px ${PXF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n.label, n.x, n.y + 1); } }
   for (const e of C.exits) for (let x = e[0], k = 0; x < e[1] - 0.5; x += (e[1] - e[0]) / 8, k++) for (let r = 0; r < 2; r++) { g.fillStyle = (k + r) % 2 ? INK : '#f4f4f4'; g.fillRect(x, P.FINISH_Y - 9 + r * 7, (e[1] - e[0]) / 8, 7); }
-  g.fillStyle = '#ffcd75'; g.font = `700 22px ${PXF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  [220, W - 220].forEach(x => g.fillText('FINISH ▶', x, 4672 + P.D));
-  g.fillStyle = 'rgba(255,255,255,.1)'; g.font = `60px ${PXF}`; g.fillText('도착 PIT', W / 2, 4880 + P.D);
+  g.fillStyle = 'rgba(255,255,255,.12)'; g.font = `60px ${PXF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('도착', W / 2, H - 110);
 }
 const glowCache = {};
 function glow(col) {
@@ -1129,10 +1008,7 @@ function newSim(list) {
   G.colors = list.map((e, i) => e.id ? memberColor(e.id) : colorOf(i));
   G.chars = list.map((e, i) => e.id ? memberCh(e) : CH_KEYS[(i * 3 + 1) % CH_KEYS.length]);
   const sim = P.createSim(G.names, (Math.random() * 1e9) >>> 0, G.colors, G.chars);
-  if (!settings.events) sim.plan = [];
   G.trails = G.names.map(() => []);
-  G.bumpers = sim.C.circles.filter(c => c.kind === 'bumper');
-  G.slings = sim.C.segs.filter(s => s.kind === 'sling');
   G.sim = sim;
   sim.balls.slice().sort((a, b) => a.x - b.x).forEach((b, k) => { b.lblDown = k % 2 === 1 && b.y > P.START_Y - 24; });
   for (let i = 0; i < 40; i++) sim.step(1 / 60);
@@ -1175,7 +1051,7 @@ function doShake() {
   G.lastShake = now; G.shakes--;
   G.sim.shake('U', 1.35);
   G.sim.balls.filter(b => !b.done).sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => bubble(b, 'shake', true));
-  cam.vy -= 820; cam.vx += (Math.random() - 0.5) * 500;
+  cam.vy -= 320; cam.vx += (Math.random() - 0.5) * 160;
   sfx.shake(1.4); vib(50);
   const L = G.sim.leader(); if (L) dust(L.x, L.y);
   dmdShow('흔들기!', G.shakes ? `${G.shakes}회 남음` : '마지막 흔들기!', { dur: 900, pri: 2, flash: !G.shakes });
@@ -1215,33 +1091,13 @@ function confetti(x, y) { const cols = ['#ffcd75', '#73eff7', '#ef7d57', '#f4f4f
 function pop(x, y, text, col) { G.pops.push({ x, y, text, col, t: 0, dur: 1.1 }); }
 function toast(title, sub, col) { G.toasts = [{ title, sub, col, t: 0, dur: 1.9 }]; }
 
-const EVT = {
-  wind: { t: '역풍 경보!', s: d => d.dir === 'R' ? '강풍 → 2.6초' : '← 강풍 2.6초', c: '#73eff7' },
-  lowg: { t: '저중력 구역!', s: () => '중력 25% · 3초', c: '#c79bff' },
-  vortex: { t: '소용돌이 발생!', s: () => '휘말리면 순위가 뒤집혀요', c: '#a7f070' },
-  gatelock: { t: '게이트 봉쇄!', s: () => '결승 출구 4초 뒤 개방', c: '#ef7d57' }
-};
 function handleEvents() {
   const sim = G.sim, out = sim.out;
   const K = cssW / cam.vw, vy0 = cam.y - 200, vy1 = cam.y + cssH / K + 200;
   const inView = y => y > vy0 && y < vy1;
   for (const e of out) {
     switch (e.type) {
-      case 'bumper': if (inView(e.y)) { sfx.bumper(); spark(e.x, e.y, bumperLook(e.y)[0], 10, 320); if (e.b && Math.random() < 0.16) bubble(e.b, 'hit'); } break;
-      case 'clash': if (inView(e.a.y) && Math.random() < 0.45) bubble(Math.random() < 0.5 ? e.a : e.b, 'hit'); break;
-      case 'sling': if (inView(e.y)) { sfx.sling(); spark(e.x, e.y, '#ffffff', 6); } break;
-      case 'flip': if (inView(e.y)) sfx.flip(); break;
       case 'tick': if (inView(e.y)) sfx.tick(); break;
-      case 'clack': if (inView(e.y)) sfx.clack(); break;
-      case 'lane': sfx.lane(); pop((e.l.x0 + e.l.x1) / 2, 310, e.l.ch + '!', '#ffcd75'); break;
-      case 'lanes': sfx.bonus(); G.flashAll = 1.8; dmdShow('LUCKY 보너스!', '레인 5개 모두 점등', { dur: 1800, pri: 3, flash: true }); break;
-      case 'event': {
-        const d = EVT[e.kind]; sfx.event(); vib([60, 40, 60]);
-        dmdShow(d.t, d.s(e), { dur: 2400, pri: 4, flash: true }); toast(d.t, d.s(e), d.c); G.flashAll = 1.2;
-        break;
-      }
-      case 'eventEnd': if (e.kind === 'gatelock') { dmdShow('게이트 개방!', '달려!', { dur: 1200, pri: 3 }); sfx.count(true); } break;
-      case 'tiltEnd': G.tilt = 0; G.danger = false; dmdShow('TILT 해제', '플리퍼·범퍼 재가동', { dur: 1100, pri: 3 }); break;
       case 'finish':
         if (e.rank === 1) winSeq(e.b);
         else if (e.rank <= 3) { sfx.place(); dmdShow(`${e.rank}위 도착`, short(e.b.name), { dur: 1300, pri: 2 }); }
@@ -1251,7 +1107,7 @@ function handleEvents() {
   out.length = 0;
 }
 function winSeq(b) {
-  G.state = 'finish'; G.finishAt = performance.now(); G.hitstop = 0.8;
+  G.state = 'finish'; G.finishAt = performance.now(); G.hitstop = 0.45;
   sfx.fanfare(); vib([200, 80, 200]); bgm.stop(); bubble(b, 'win', true);
   confetti(b.x, b.y); spark(b.x, b.y, '#ffcd75', 40, 600);
   dmdShow('WINNER', b.name, { dur: 4200, pri: 6, flash: true });
@@ -1286,7 +1142,7 @@ function update(dt, now) {
   { const n = Math.max(1, Math.ceil(simDt / (1 / 60))); for (let i = 0; i < n; i++) sim.step(simDt / n); }
   if (G.state === 'idle' || G.state === 'count') sim.out.length = 0; else handleEvents();
   if (G.gateAnim >= 0 && G.gateAnim < 1) G.gateAnim = Math.min(1, G.gateAnim + dt * 3);
-  if (G.state === 'race' && L && !G.finalOn && L.y > 4250 + P.D) { G.finalOn = true; dmdShow('FINAL', '넓은 출구까지 마지막 직진!', { dur: 1800, pri: 3 }); }
+  if (G.state === 'race' && L && !G.finalOn && L.y > COURSE.sections[COURSE.sections.length - 1].y0) { G.finalOn = true; dmdShow('FINAL', '마지막 깔때기!', { dur: 1800, pri: 3 }); }
   if (G.flashAll > 0) G.flashAll -= dt;
   for (let i = G.bubbles.length - 1; i >= 0; i--) { G.bubbles[i].t += dt; if (G.bubbles[i].t > G.bubbles[i].dur) G.bubbles.splice(i, 1); }
   if (G.caps.length) { G.caps[0].t += dt; if (G.caps[0].t > 2) G.caps.shift(); }
@@ -1330,7 +1186,7 @@ function update(dt, now) {
   cam.ox += cam.vx * dt; cam.oy += cam.vy * dt;
   if (G.state === 'race') {
     const cy = cam.y + viewH * 0.5, si = COURSE.sections.findIndex(s => cy >= s.y0 && cy < s.y1);
-    if (si !== G.secIdx) { if (G.secIdx >= 0 || si === 0) G.banner = { s: COURSE.sections[si], t: 0 }; G.secIdx = si; }
+    if (si !== G.secIdx) { if (G.secIdx >= 0 && G.state === 'race') { const s = COURSE.sections[si]; dmdShow(s.no + ' ' + s.name, s.ko + ' 구간', { dur: 1300, pri: 1 }); } G.secIdx = si; }
   }
   if (G.banner) { G.banner.t += dt; if (G.banner.t > 2) G.banner = null; }
   for (let i = G.parts.length - 1; i >= 0; i--) { const p = G.parts[i]; p.life -= dt; if (p.life <= 0) { G.parts.splice(i, 1); continue; } p.vy += p.g * 1200 * dt; p.vx *= (1 - dt * (p.conf ? 1.5 : 2)); p.x += p.vx * dt; p.y += p.vy * dt; if (p.conf) p.rot += dt * 8; }
@@ -1366,13 +1222,13 @@ function updateHud(force, now, cd) {
   const R = sim.ranking().slice(0, 12);
   while (ol.childElementCount < R.length) { const li = document.createElement('li'); li.innerHTML = '<b></b><i></i><span></span><em hidden>✔</em>'; ol.appendChild(li); }
   while (ol.childElementCount > R.length) ol.lastChild.remove();
-  const Lw = sim.winner || sim.leader();
-  if (Lw) { const K = cssW / cam.vw, sx = (Lw.x - (cam.x - cam.vw / 2)) * K, sy = (Lw.y - cam.y) * K; ol.classList.toggle('dim', sx < ol.offsetLeft + ol.offsetWidth + 16 && sy < ol.offsetTop + ol.offsetHeight + 24); }
+  // 순위표 뒤에 공이 있으면 순위표를 흐리게
+  { const K = cssW / cam.vw, x0 = cam.x - cam.vw / 2, bx = ol.offsetLeft + ol.offsetWidth + 10, by = ol.offsetTop + ol.offsetHeight + 24;
+    ol.classList.toggle('dim', sim.balls.some(b => !b.done && (b.x - x0) * K < bx && (b.y - cam.y) * K < by && (b.y - cam.y) * K > -10)); }
   R.forEach((b, k) => { const li = ol.children[k]; li.children[0].textContent = k + 1; li.className = (b.done ? 'fin' : '') + (k === 0 ? ' top' : ''); { const u = avatar(G.chars[b.i], G.colors[b.i], 40); if (li.children[1].dataset.u !== u) { li.children[1].dataset.u = u; li.children[1].style.backgroundImage = `url(${u})`; } } li.children[2].textContent = b.name; li.children[3].hidden = !b.done; });
 }
 
 /* ================= 그리기 ================= */
-function bumperLook(y) { return y < 1500 ? ['#73eff7', '#257179', '#c9fbff', '100'] : y < 2800 + P.D ? ['#a7f070', '#38b764', '#e6ffc9', '300'] : y < 4050 + P.D ? ['#ef7d57', '#b13e53', '#ffd2c2', '500'] : ['#ffcd75', '#ef7d57', '#fff3c4', '1K']; }
 function draw(now) {
   const t = now / 1000, sim = G.sim;
   const K = cssW / cam.vw, viewH = cssH / K;
@@ -1387,38 +1243,8 @@ function draw(now) {
   if (!sim) return;
   ctx.setTransform(dpr * K, 0, 0, dpr * K, dpr * (ox - x0 * K), dpr * (oy - y0 * K));
   const yA = y0 - 80, yB = y0 + viewH + 80, vis = y => y > yA && y < yB;
-  const dead = sim.tiltT > 0, C = sim.C;
-  // 인서트 조명
-  for (const n of INS) {
-    if (!vis(n.y)) continue;
-    let lv = 0;
-    if (dead) lv = 0;
-    else if (G.flashAll > 0) lv = Math.floor(t * 8) % 2 ? 1 : 0.2;
-    else if (n.grp.startsWith('lane')) { const l = C.lanes[+n.grp.slice(4)]; lv = l.lit ? 1 : (Math.sin(t * 3 + n.i) > 0.6 ? 0.45 : 0); }
-    else if (n.grp === 'chase') lv = Math.sin(t * 7 - n.i * 0.9) > 0.3 ? 1 : 0;
-    else if (n.grp === 'rail') lv = Math.sin(t * 9 - n.idx * 1.1) > 0.2 ? 0.9 : 0;
-    else if (n.grp === 'final') lv = G.finalOn ? (Math.floor(t * 6 + n.idx) % 2 ? 1 : 0.3) : 0.12;
-    else if (n.grp === 'fin') lv = Math.sin(t * 8 - n.idx * 0.9) > 0.4 ? 0.9 : 0.1;
-    if (lv <= 0) continue;
-    ctx.globalAlpha = lv; ctx.fillStyle = n.col; insShape(ctx, n);
-    if (n.kind === 'letter') { ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(glow(n.col), n.x - 30, n.y - 30, 60, 60); ctx.globalCompositeOperation = 'source-over'; }
-    ctx.globalAlpha = 1;
-  }
+  const C = sim.C;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const n of INS) if (n.label && vis(n.y)) { const l = C.lanes[+n.grp.slice(4)]; ctx.fillStyle = l && l.lit ? INK : 'rgba(244,244,244,.5)'; ctx.font = `700 18px ${PXF}`; ctx.fillText(n.label, n.x, n.y + 1); }
-  // 범퍼
-  for (const c of G.bumpers) {
-    if (!vis(c.y)) continue;
-    const lk = bumperLook(c.y), lit = c.lit > 0;
-    ctx.fillStyle = dead ? '#566c86' : lit ? '#f4f4f4' : lk[0]; ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = dead ? '#333c57' : lk[1]; ctx.beginPath(); ctx.arc(c.x, c.y + c.r * 0.18, c.r * 0.62, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = dead ? '#566c86' : lit ? '#f4f4f4' : lk[0]; ctx.beginPath(); ctx.arc(c.x, c.y, c.r * 0.55, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(c.x - c.r * 0.55, c.y - c.r * 0.62, c.r * 0.35, c.r * 0.2);
-    ctx.fillStyle = INK; ctx.font = `700 13px ${PXF}`; ctx.fillText(lk[3], c.x, c.y + 1);
-    if (lit) { ctx.strokeStyle = '#f4f4f4'; ctx.lineWidth = 4; ctx.globalAlpha = c.lit; ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 8 + (1 - c.lit) * 22, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
-  }
-  for (const s of G.slings) if (s.lit > 0 && vis(s.ay)) { ctx.globalAlpha = s.lit; ctx.strokeStyle = '#f4f4f4'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(s.ax, s.ay); ctx.lineTo(s.bx, s.by); ctx.stroke(); ctx.globalAlpha = 1; }
   // 회전체
   for (const r of C.rotors) {
     if (!vis(r.cy)) continue;
@@ -1426,23 +1252,9 @@ function draw(now) {
     for (let k = 0; k < r.n; k++) {
       const a = r.a + k * Math.PI * 2 / r.n, tx = r.cx + Math.cos(a) * r.len, ty = r.cy + Math.sin(a) * r.len;
       ctx.strokeStyle = INK; ctx.lineWidth = r.r * 2 + 6; ctx.beginPath(); ctx.moveTo(r.cx, r.cy + 3); ctx.lineTo(tx, ty + 3); ctx.stroke(); ctx.beginPath(); ctx.moveTo(r.cx, r.cy); ctx.lineTo(tx, ty); ctx.stroke();
-      ctx.strokeStyle = r.big ? '#ffcd75' : '#f4f4f4'; ctx.lineWidth = r.r * 2; ctx.beginPath(); ctx.moveTo(r.cx, r.cy); ctx.lineTo(tx, ty); ctx.stroke();
-      if (r.big) { ctx.strokeStyle = INK; ctx.lineCap = 'butt'; ctx.setLineDash([8, 10]); ctx.beginPath(); ctx.moveTo(r.cx, r.cy); ctx.lineTo(tx, ty); ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = 'round'; }
+      ctx.strokeStyle = '#f4f4f4'; ctx.lineWidth = r.r * 2; ctx.beginPath(); ctx.moveTo(r.cx, r.cy); ctx.lineTo(tx, ty); ctx.stroke();
     }
-    ctx.fillStyle = '#ef7d57'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.cx, r.cy, r.big ? 13 : 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  }
-  for (const m of C.movers) {
-    if (!vis(m.cy)) continue;
-    ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = m.r * 2 + 6; ctx.beginPath(); ctx.moveTo(m.x - m.hl, m.cy); ctx.lineTo(m.x + m.hl, m.cy); ctx.stroke();
-    ctx.strokeStyle = '#ffcd75'; ctx.lineWidth = m.r * 2; ctx.beginPath(); ctx.moveTo(m.x - m.hl, m.cy); ctx.lineTo(m.x + m.hl, m.cy); ctx.stroke();
-    ctx.lineCap = 'butt'; ctx.strokeStyle = INK; ctx.setLineDash([7, 7]); ctx.lineDashOffset = -m.x; ctx.beginPath(); ctx.moveTo(m.x - m.hl + 4, m.cy); ctx.lineTo(m.x + m.hl - 4, m.cy); ctx.stroke(); ctx.setLineDash([]);
-  }
-  for (const f of C.flippers) {
-    if (!vis(f.py)) continue;
-    const dx = f.s * Math.cos(f.a), dy = Math.sin(f.a), tx = f.px + dx * f.len, ty = f.py + dy * f.len, an = Math.atan2(dy, dx);
-    ctx.beginPath(); ctx.arc(f.px, f.py, 11, an + Math.PI / 2, an - Math.PI / 2); ctx.arc(tx, ty, 6, an - Math.PI / 2, an + Math.PI / 2); ctx.closePath();
-    ctx.fillStyle = dead ? '#566c86' : f.w < 0 ? '#ffcd75' : '#f4f4f4'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3.5; ctx.stroke();
-    ctx.fillStyle = '#ef7d57'; ctx.beginPath(); ctx.arc(f.px, f.py, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ef7d57'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.cx, r.cy, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   if (!sim.open || (G.gateAnim >= 0 && G.gateAnim < 1)) {
     const a = sim.open ? G.gateAnim * 1.35 : 0, len = (W - 40) / 2;
@@ -1452,15 +1264,6 @@ function draw(now) {
       ctx.fillStyle = '#ffcd75'; for (let x = 6; x < len; x += 20) ctx.fillRect(s > 0 ? x : -x - 10, -3, 10, 6);
       ctx.restore();
     });
-  }
-  if (C.lock.active) {
-    for (const lk of C.locks) { if (!vis(lk.ay)) continue; ctx.lineCap = 'butt'; ctx.strokeStyle = INK; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(lk.ax, lk.ay); ctx.lineTo(lk.bx, lk.by); ctx.stroke(); ctx.strokeStyle = Math.floor(t * 8) % 2 ? '#b13e53' : '#ef7d57'; ctx.lineWidth = 8; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(lk.ax, lk.ay); ctx.lineTo(lk.bx, lk.by); ctx.stroke(); ctx.setLineDash([]); }
-    ctx.fillStyle = '#f4f4f4'; ctx.font = `700 24px ${PXF}`; ctx.fillText(`LOCK ${Math.max(0, sim.lockT).toFixed(1)}`, W / 2, 4600 + P.D);
-  }
-  if (sim.vortex) {
-    const v = sim.vortex;
-    for (let k = 0; k < 6; k++) { ctx.globalAlpha = 0.3 + 0.1 * k; ctx.strokeStyle = k % 2 ? '#73eff7' : '#f4f4f4'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(v.x, v.y, v.R * (k + 1) / 6.5, t * (5 - k * 0.4) + k, t * (5 - k * 0.4) + k + 2.2); ctx.stroke(); }
-    ctx.globalAlpha = 1;
   }
   // 궤적
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -1483,15 +1286,25 @@ function draw(now) {
   if (showLabels) {
     const fs = 12 / K;
     ctx.font = `${fs}px ${PXF}`; ctx.textBaseline = 'bottom'; ctx.lineWidth = 3.5 / K; ctx.lineJoin = 'round';
+    // 이름표가 겹치면 위로 한 칸씩 올려서 모두 읽히게 (1위 먼저 자리 잡음)
+    const items = [];
     for (const b of sim.balls) {
       if (!vis(b.y)) continue;
       const nm = short(b.name), down = (G.state === 'idle' || G.state === 'count') && b.lblDown, ear = b.ch === 'bunny' ? 1.9 : b.ch === 'cat' || b.ch === 'chick' ? 1.35 : 1.15;
       const ly = down ? b.y + b.r * 1.35 + fs + 4 / K : b.y - b.r * 1.3 * ear - 3 / K;
       if (b.x + b.r * 1.3 < x0 || b.x - b.r * 1.3 > x0 + cam.vw) continue;
       const hw = ctx.measureText(nm).width / 2, lx = Math.max(x0 + hw + 4 / K, Math.min(x0 + cam.vw - hw - 44 / K, b.x));
-      ctx.strokeStyle = INK; ctx.strokeText(nm, lx, ly);
-      ctx.fillStyle = b === Lb && live ? '#ffcd75' : '#f4f4f4'; ctx.fillText(nm, lx, ly);
-      if (b === Lb && live) crown(lx, ly - fs - 2 / K, 8 / K);
+      items.push({ b, nm, lx, ly, hw, lead: b === Lb && live });
+    }
+    items.sort((p, q) => (q.lead - p.lead) || (q.b.y - p.b.y));
+    const placed = [], lh = fs + 2 / K;
+    for (const it of items) {
+      let y = it.ly;
+      for (let k = 0; k < 4 && placed.some(p => Math.abs(p.x - it.lx) < p.hw + it.hw + 3 / K && Math.abs(p.y - y) < lh); k++) y -= lh;
+      placed.push({ x: it.lx, y, hw: it.hw });
+      ctx.strokeStyle = INK; ctx.strokeText(it.nm, it.lx, y);
+      ctx.fillStyle = it.lead ? '#ffcd75' : '#f4f4f4'; ctx.fillText(it.nm, it.lx, y);
+      if (it.lead) crown(it.lx, y - fs - 2 / K, 8 / K);
     }
   }
   // 말풍선
@@ -1521,11 +1334,6 @@ function draw(now) {
 
   /* ---- 화면 공간 ---- */
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (sim.wind) {
-    const d = sim.wind > 0 ? 1 : -1; ctx.fillStyle = 'rgba(244,244,244,.45)';
-    for (let k = 0; k < 22; k++) { const y = (k * 53 + 17) % cssH, x = ((t * 900 * d + k * 137) % (cssW + 200) + cssW + 200) % (cssW + 200) - 100; ctx.fillRect(x - (d > 0 ? 60 : 0), y, 60, 3); }
-  }
-  if (sim.gMul < 1) { ctx.fillStyle = 'rgba(93,39,93,.22)'; ctx.fillRect(0, 0, cssW, cssH); }
   drawMinimap(viewH);
   ctx.textBaseline = 'middle';
   if (G.banner) {
@@ -1558,7 +1366,7 @@ function draw(now) {
   if (G.state === 'idle') {
     const w = Math.min(300, cssW - 60), y = cssH * 0.55;
     ctx.fillStyle = INK; ctx.fillRect(cssW / 2 - w / 2 + 5, y - 31, w, 68); ctx.fillStyle = '#ffcd75'; ctx.fillRect(cssW / 2 - w / 2, y - 36, w, 68); ctx.fillStyle = INK; ctx.fillRect(cssW / 2 - w / 2 + 4, y - 32, w - 8, 60);
-    ctx.textAlign = 'center'; ctx.fillStyle = '#ffcd75'; ctx.font = `700 22px ${PXF}`; ctx.fillText(Math.floor(t * 1.6) % 2 ? 'PRESS START' : '핀볼 시작하기', cssW / 2, y - 10);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffcd75'; ctx.font = `700 22px ${PXF}`; ctx.fillText(Math.floor(t * 1.6) % 2 ? 'PRESS START' : '구슬 레이스 시작', cssW / 2, y - 10);
     ctx.fillStyle = '#94b0c2'; ctx.font = `12px ${PXF}`; ctx.fillText('아래 버튼 또는 화면 탭 = 연습 게임', cssW / 2, y + 14);
   }
 }

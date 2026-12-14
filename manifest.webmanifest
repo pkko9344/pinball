@@ -1,7 +1,7 @@
 {
-  "name": "특수선 룰렛 핀볼",
+  "name": "특수선 룰렛",
   "short_name": "특수선 룰렛",
-  "description": "주간 당첨자 자동 제외 핀볼 레이스 룰렛",
+  "description": "주간 당첨자 자동 제외 구슬 레이스 룰렛",
   "id": "./",
   "start_url": "./",
   "scope": "./",
