@@ -58,12 +58,14 @@ button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px sol
 .pf{grid-area:pf;position:relative;border-radius:8px;overflow:hidden;background:var(--navy);border:4px solid var(--ink);box-shadow:inset 0 0 0 2px #ffffff22}
 #board{display:block;width:100%;height:560px;touch-action:pan-y;cursor:pointer}
 .racing #board{touch-action:none}
-.rank{position:absolute;left:8px;top:8px;margin:0;padding:6px 8px;list-style:none;background:#1a1c2cd9;border:2px solid var(--ink);border-radius:6px;font:12px/1.35 var(--px);pointer-events:none;min-width:100px;max-width:48%;transition:opacity .3s}
-.rank li{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:1px 0}
-.rank li i{flex:none;width:18px;height:18px;background-size:cover}
-.rank li b{flex:none;width:12px;color:var(--sun)}
+.rank{position:absolute;left:6px;top:6px;margin:0;padding:4px 7px 4px 5px;list-style:none;background:#1a1c2ca6;border:2px solid var(--ink);border-radius:6px;font:11px/1.2 var(--px);pointer-events:none;min-width:92px;max-width:46%;transition:opacity .3s;text-shadow:1px 1px 0 var(--ink)}
+.rank li{display:flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 0;color:#dfe6ff}
+.rank li i{flex:none;width:14px;height:14px;background-size:cover}
+.rank li b{flex:none;width:15px;text-align:right;color:var(--grey);font-weight:400}
+.rank li.top b,.rank li.top span{color:var(--sun);font-weight:700}
+.rank li.fin span{color:var(--lime)}
 .rank li span{overflow:hidden;text-overflow:ellipsis}
-.rank li em{font-style:normal;font-size:11px;color:var(--ink);background:var(--lime);border-radius:3px;padding:0 4px;margin-left:auto}
+.rank li em{font-style:normal;font-size:11px;color:var(--lime);margin-left:auto;padding-left:3px}
 .rank:empty{opacity:0}.rank.dim{opacity:.22}
 .hud{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;pointer-events:none;flex-wrap:wrap}
 .hud span{background:#1a1c2cd9;border:2px solid var(--ink);border-radius:5px;padding:2px 7px;font:12px/1.5 var(--px);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -130,14 +132,16 @@ select{min-height:44px}
 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .calgrid .h{text-align:center;font-size:12px;color:var(--grey);padding:2px 0}
 .calgrid .h:nth-child(7){color:#ff9d8f}
-.cell{min-height:58px;border-radius:5px;border:2px solid transparent;background:var(--navy);padding:3px 3px 4px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;overflow:hidden;font-family:var(--px)}
+.cell{min-height:58px;border-radius:5px;border:2px solid transparent;background:var(--navy);padding:3px 1px 4px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;overflow:hidden;font-family:var(--px)}
 .cell.blank{background:none;cursor:default}
 .cell.wk{background:var(--blue)}
 .cell.today{border-color:var(--sun)}
 .cell.sel{outline:2px solid var(--white);outline-offset:-2px}
 .cell .dn{font-size:11px;color:var(--grey);font-variant-numeric:tabular-nums}
 .cell.wk .dn{color:#dfe6ff}
-.cell i{font-style:normal;font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c);padding-left:3px}
+.cell .dn{padding-left:2px}
+.cell i{display:block;font-style:normal;font-size:11px;line-height:1.25;letter-spacing:-.6px;text-align:center;white-space:nowrap;overflow:hidden;background:var(--c);color:var(--ink);border-radius:3px;padding:1px 0;margin-top:1px}
+.cell i.ln{white-space:normal;word-break:break-all;font-size:10px;letter-spacing:-.4px;line-height:1.15}
 .cell .more{font-size:10px;color:var(--grey)}
 .calday{margin-top:10px;border-top:2px dashed var(--slate);padding-top:10px}
 .calday h3{margin:0 0 6px;font-size:14px}
@@ -238,10 +242,10 @@ h3.sub small{color:var(--grey);font-size:11px}
   <section class="cab" id="cab" aria-label="핀볼 머신">
     <div class="backbox" id="backbox"><canvas id="dmd" aria-label="전광판"></canvas></div>
     <div class="pf" id="pf">
-      <canvas id="board" aria-label="핀볼 보드. 화면을 터치하면 2배속"></canvas>
+      <canvas id="board" aria-label="핀볼 보드. 화면을 꾹 누르고 있으면 빨리 감기"></canvas>
       <ol class="rank" id="rank" aria-live="off"></ol>
       <div class="hud"><span id="hCount">대기 0명</span><span id="hTime">00:00.0</span><span id="hSpd">1×</span></div>
-      <div class="hint" id="hint">화면을 터치하면 2배속</div>
+      <div class="hint" id="hint">화면을 꾹 누르고 있으면 빨리 감기</div>
     </div>
     <div class="deck" id="deck">
       <div class="idle-ui">
@@ -301,11 +305,12 @@ h3.sub small{color:var(--grey);font-size:11px}
         <li><b>흔들기는 한 판에 3번</b>. 움직이는 모든 크루가 같이 튀어 올라요. 언제 쓰느냐가 승부!</li>
         <li>맵은 범퍼 파크 → 레일 로드 → 핀 숲 → 스핀 존 → 결승. 선두가 35%·72% 지점을 지나면 <b>역전 이벤트</b>.</li>
         <li>게임 밖에서 정한 당첨자는 <b>달력에서 날짜를 누르고 직접 추가</b>할 수 있어요.</li>
+        <li>경기 중 화면을 <b>꾹 누르고 있으면 빨리 감기</b>, 손을 떼면 원래 속도. 결승 앞에서 접전이면 자동 슬로모션.</li>
       </ol>
     </section>
   </div>
 </main>
-<p class="foot">특수선 룰렛 · PINBALL CLUB v18 — 크루와 당첨 기록은 서버에 저장돼서, 앱을 연 모든 휴대폰에서 같이 보여요.</p>
+<p class="foot">특수선 룰렛 · PINBALL CLUB v19 — 크루와 당첨 기록은 서버에 저장돼서, 앱을 연 모든 휴대폰에서 같이 보여요.</p>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="wName">
   <div class="card">
@@ -759,6 +764,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 const VIRTUAL = ['치즈', '보리', '콩이', '두부', '망고', '호두', '깨비', '모찌', '쿠키'];
 const SHAKE_CD = 1000, SHAKES = 3;
+// 진행 속도: 구슬이 둥실둥실 떨어지는 Marble Roulette 체감에 맞춤 (기존 대비 0.72배). 빨리 감기는 1.6배
+const PACE = 0.72, FF = 1.6;
 
 /* ================= 데이터 ================= */
 let members = store.get('members', null);
@@ -907,7 +914,7 @@ function dmdDefault(now) {
     const R = G.sim.ranking();
     if (G.sim.winner) { dLine('WINNER', 16, 9.5, 'center', 0, now, 0); dLine(G.sim.winner.name, 17, 27, 'center', 0, now, 0); return; }
     dLine(`1위 ${short(R[0].name)}`, 18, 10, 'left', 3, now, 0);
-    dLine(fmtT(G.sim.raceT), 16, 10, 'right', DC - 3, now, 0);
+    dLine(fmtT(G.sim.raceT / PACE), 16, 10, 'right', DC - 3, now, 0);
     dLine(`2위 ${short(R[1] ? R[1].name : '-')}  3위 ${short(R[2] ? R[2].name : '-')}`, 14, 27.5, 'left', 3, now, 0);
   }
 }
@@ -921,11 +928,11 @@ const cam = { x: W / 2, y: 0, vw: W, ox: 0, oy: 0, vx: 0, vy: 0 };
 
 const G = {
   state: 'idle', sim: null, practice: false, entries: [], names: [], colors: [], sprites: [],
-  speed: 1, ts: 1, slowAcc: 0, countT: 0, countLabel: '3', gateAnim: -1, hitstop: 0, finishAt: 0, resultShown: false,
+  speed: 1, hold: false, slowMo: false, camA: null, camB: null, camPend: 0, ts: 0.72, slowAcc: 0, countT: 0, countLabel: '3', gateAnim: -1, hitstop: 0, finishAt: 0, resultShown: false,
   lastShake: -9999, shakes: SHAKES, tilt: 0, danger: false, idleKey: '',
   parts: [], pops: [], toasts: [], trails: [], banner: null, secIdx: -1, finalOn: false, flashAll: 0, bubbles: [], caps: [], lastLead: null, leadAt: 0, closeDone: false, rank10: null
 };
-window.__pin = G;
+window.__pin = G; window.__view = () => ({ x: cam.x, y: cam.y, vw: cam.vw, cssW, cssH });
 
 function layout() {
   const land = window.matchMedia('(orientation: landscape) and (min-width: 700px)').matches;
@@ -1134,7 +1141,7 @@ function newSim(list) {
 }
 function setIdle() {
   bgm.stop(); G.bubbles.length = 0; G.caps.length = 0;
-  G.state = 'idle'; G.speed = 1; G.ts = 1; G.finalOn = false; G.resultShown = false; G.gateAnim = -1;
+  G.state = 'idle'; G.speed = 1; G.hold = false; G.slowMo = false; G.camA = G.camB = null; G.ts = PACE; G.finalOn = false; G.resultShown = false; G.gateAnim = -1;
   document.body.classList.remove('racing'); $('#hint').style.opacity = 0;
   newSim(idleList()); G.idleKey = idleList().map(e => (e.id || e.name) + (e.on === false ? 0 : 1)).join('|'); cam.y = 0; cam.vw = W; cam.x = W / 2;
   updateHud(true); renderIdleNote();
@@ -1146,7 +1153,7 @@ function startRace(practice) {
   closeModal();
   G.practice = practice;
   newSim(practice ? (el.length >= 2 ? el : VIRTUAL.map(name => ({ name }))) : el);
-  G.state = 'count'; G.countT = 0; G.countLabel = '3'; G.speed = 1; G.ts = 1; G.slowAcc = 0; G.finalOn = false; G.resultShown = false;
+  G.state = 'count'; G.countT = 0; G.countLabel = '3'; G.speed = 1; G.hold = false; G.slowMo = false; G.camA = G.camB = null; G.ts = PACE; G.slowAcc = 0; G.finalOn = false; G.resultShown = false;
   G.tilt = 0; G.shakes = SHAKES; G.lastShake = -9999; G.danger = false; updateCharges(); G.bubbles.length = 0; G.caps.length = 0; G.lastLead = null; G.leadAt = 0; G.closeDone = false; G.rank10 = null; G.parts.length = 0; G.pops.length = 0; G.toasts.length = 0; G.banner = null; G.secIdx = -1; G.gateAnim = -1;
   document.body.classList.add('racing');
   $('#hint').style.opacity = 1;
@@ -1182,14 +1189,23 @@ document.addEventListener('keydown', e => {
   else if ((k === 'f' || k === 'F') && (G.state === 'race' || G.state === 'count')) toggleSpeed();
   else if (k === 'Escape') { closeModal(); $('#imodal').classList.remove('open'); }
 });
-function toggleSpeed() { G.speed = G.speed === 1 ? 2 : 1; dmdShow(G.speed === 2 ? '2× SPEED' : '1× SPEED', null, { dur: 700, pri: 2 }); $('#hint').style.opacity = 0; updateHud(true); }
+function toggleSpeed() { G.speed = G.speed === 1 ? FF : 1; dmdShow(G.speed > 1 ? 'FAST >>' : 'NORMAL', null, { dur: 700, pri: 2 }); $('#hint').style.opacity = 0; updateHud(true); }
 let tapStart = null;
-cv.addEventListener('pointerdown', e => { tapStart = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+// 화면을 꾹 누르고 있는 동안만 빨리 감기 (손을 떼면 원래 속도)
+let holdT = null;
+const holdOff = () => { if (holdT) { clearTimeout(holdT); holdT = null; } if (G.hold) { G.hold = false; updateHud(true); } };
+cv.addEventListener('pointerdown', e => {
+  tapStart = { x: e.clientX, y: e.clientY, t: performance.now() };
+  if (G.state === 'race') { holdT = setTimeout(() => { holdT = null; if (tapStart && G.state === 'race') { G.hold = true; $('#hint').style.opacity = 0; updateHud(true); } }, 180); }
+});
+cv.addEventListener('pointermove', e => { if (tapStart && Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 14) { tapStart = null; holdOff(); } });
+cv.addEventListener('pointercancel', () => { tapStart = null; holdOff(); });
+cv.addEventListener('pointerleave', () => { tapStart = null; holdOff(); });
 cv.addEventListener('pointerup', e => {
+  holdOff();
   if (!tapStart) return; const d = Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y), dt = performance.now() - tapStart.t; tapStart = null;
   if (d > 12 || dt > 500) return;
-  if (G.state === 'race' || G.state === 'count') toggleSpeed();
-  else if (G.state === 'idle') startRace(true);
+  if (G.state === 'idle') startRace(true);
 });
 
 /* ---- 연출 헬퍼 ---- */
@@ -1254,14 +1270,16 @@ function update(dt, now) {
     if (n >= 1 && String(n) !== G.countLabel) { G.countLabel = String(n); sfx.count(false); }
     if (n <= 0) { G.countLabel = 'GO!'; sim.openGate(); G.state = 'race'; G.gateAnim = 0; sfx.count(true); vib(40); if (settings.music) bgm.start(); dmdShow('GO!!', null, { dur: 700, pri: 3 }); setTimeout(() => { $('#hint').style.opacity = 0; }, 2500); }
   }
-  let target = G.speed;
+  let target = PACE * (G.hold ? FF : G.speed);
   const L = sim.leader();
-  let slowNow = false;
+  // 결승 슬로모션: 1위 뒤에 바짝 붙은 경쟁자가 있을 때만, 결승선에 가까울수록 더 느리게 (Marble Roulette 방식)
+  let slowK = 0;
   if (G.state === 'race' && settings.slow && L && !sim.winner && !sim.C.lock.active) {
-    const d = P.FINISH_Y - L.y;
-    if (d < 200 && L.vy > -60 && sim.C.exits.some(e => L.x > e[0] - 50 && L.x < e[1] + 50)) slowNow = true;
+    const d = P.FINISH_Y - L.y, R2 = sim.ranking().filter(b => !b.done)[1];
+    if (d < 360 && L.vy > -60 && R2 && L.y - R2.y < 420 && sim.C.exits.some(e => L.x > e[0] - 60 && L.x < e[1] + 60)) slowK = Math.max(0.24, d / 360);
   }
-  if (slowNow) { G.slowAcc += dt; if (G.slowAcc < 2.2) target = Math.min(target, 0.36); } else if (G.slowAcc > 0) G.slowAcc = Math.max(0, G.slowAcc - dt * 0.6);
+  G.slowMo = false;
+  if (slowK) { G.slowAcc += dt; if (G.slowAcc < 3.2) { target = Math.min(target, PACE * slowK); G.slowMo = true; } } else if (G.slowAcc > 0) G.slowAcc = Math.max(0, G.slowAcc - dt * 0.6);
   if (G.hitstop > 0) { G.hitstop -= dt; target = 0.12; }
   G.ts += (target - G.ts) * Math.min(1, dt * (target < G.ts ? 10 : 3));
   const simDt = Math.min(dt, 1 / 30) * G.ts;
@@ -1276,23 +1294,38 @@ function update(dt, now) {
   if (G.state === 'race') bgm.setFast(!!G.finalOn);
   // 카메라: 선두 무리를 따라가며 자동 줌
   let focus = null, tvw = G.state === 'idle' || G.state === 'count' ? W : VMAX, tcx = W / 2;
+  let rival = null;
   if (G.state === 'race' && L) {
-    const top = sim.ranking().filter(b => !b.done).slice(0, 4);
-    let x0 = L.x, x1 = L.x; for (const b of top) if (L.y - b.y < 700) { x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x); }
-    tvw = Math.max(VMIN, Math.min(VMAX, x1 - x0 + 380)); tcx = L.x * 0.6 + (x0 + x1) / 2 * 0.4; focus = L;
-    if (G.ts < 0.6) { tvw = Math.max(380, VMIN * 0.7); tcx = L.x; }
+    // 카메라 짝: 1위 + 바로 뒤 경쟁자. 순위가 잠깐 뒤집히는 건 무시하고 0.4초 유지돼야 바꾼다
+    const R = sim.ranking().filter(b => !b.done), a = R[0], b2 = R[1] || null;
+    if (!G.camA || G.camA.done || (G.camB && G.camB.done)) { G.camA = a; G.camB = b2; G.camPend = 0; }
+    else if (a !== G.camA || b2 !== G.camB) { G.camPend += dt; if (G.camPend > 0.4) { G.camA = a; G.camB = b2; G.camPend = 0; } }
+    else G.camPend = 0;
+    focus = G.camA || L; rival = G.camB;
+    // 둘이 한 화면에 다 들어올 때만 같이 잡고, 너무 멀면 1위만 따라간다 (경계에서 깜빡이지 않게 여유를 둠)
+    let pair = false;
+    if (rival) {
+      const vis = 1 - mmPx() / cssW, needW = (Math.abs(focus.x - rival.x) + 300) / vis, needH = (focus.y - rival.y + 160) / 0.62 * (cssW / cssH);
+      const need = Math.max(needW, needH);
+      pair = need < (G.camPair ? VMAX : VMAX * 0.88);
+      if (pair) { tvw = Math.max(VMIN, need); tcx = (focus.x + rival.x) / 2; }
+    }
+    G.camPair = pair;
+    if (!pair) { rival = null; tvw = VMIN; tcx = focus.x; }
+    if (G.slowMo) { tvw = Math.max(330, Math.min(VMIN * 0.8, rival ? Math.abs(focus.x - rival.x) + 300 : 0)); tcx = rival ? (focus.x + rival.x) / 2 : focus.x; }
   } else if ((G.state === 'finish' || G.state === 'done') && sim.winner) {
     focus = sim.winner; tcx = focus.x; tvw = now - G.finishAt < 2600 ? Math.max(400, VMIN * 0.78) : VMIN;
   }
-  cam.vw += (tvw - cam.vw) * Math.min(1, dt * 2.2);
+  cam.vw += (tvw - cam.vw) * Math.min(1, dt * 2);
   const K = cssW / cam.vw, viewH = cssH / K;
   let ty = focus ? focus.y - viewH * 0.44 : 0;
+  if (focus && rival) ty = Math.max(focus.y - viewH * 0.78, Math.min(ty, rival.y - viewH * 0.14));
   ty = Math.max(0, Math.min(H - viewH, ty));
-  cam.y += (ty - cam.y) * Math.min(1, dt * (G.state === 'race' ? 4.2 : 3));
+  cam.y += (ty - cam.y) * Math.min(1, dt * (G.state === 'race' ? 3.6 : 3));
   cam.y = Math.max(0, Math.min(H - viewH, cam.y));
-  const half = cam.vw / 2;
-  cam.x += (Math.max(half, Math.min(W - half, tcx)) - cam.x) * Math.min(1, dt * 3.5);
-  cam.x = Math.max(half, Math.min(W - half, cam.x));
+  const half = cam.vw / 2, mmw = G.state === 'idle' || G.state === 'count' ? 0 : mmPx() * cam.vw / cssW; // 오른쪽 미니맵이 가리는 폭만큼 화면을 밀어 준다
+  cam.x += (Math.max(half, Math.min(W - half + mmw, tcx + mmw / 2)) - cam.x) * Math.min(1, dt * 3);
+  cam.x = Math.max(half, Math.min(W - half + mmw, cam.x));
   cam.vx += (-170 * cam.ox - 13 * cam.vx) * dt; cam.vy += (-170 * cam.oy - 13 * cam.vy) * dt;
   cam.ox += cam.vx * dt; cam.oy += cam.vy * dt;
   if (G.state === 'race') {
@@ -1318,8 +1351,8 @@ function updateHud(force, now, cd) {
   const sim = G.sim; if (!sim) return;
   const live = sim.balls.filter(b => !b.done).length;
   $('#hCount').textContent = G.state === 'idle' || G.state === 'count' ? `대기 ${G.names.length}명` : `주행 ${live}명 · 도착 ${sim.finished.length}`;
-  $('#hTime').textContent = fmtT(sim.raceT);
-  const sp = $('#hSpd'); sp.textContent = G.ts < 0.6 && G.state === 'race' ? 'SLOW' : G.speed + '×'; sp.classList.toggle('spd', G.speed === 2 || G.ts < 0.6);
+  $('#hTime').textContent = fmtT(sim.raceT / PACE);
+  const sp = $('#hSpd'), fast = G.hold || G.speed > 1; sp.textContent = G.slowMo && G.state === 'race' ? 'SLOW' : fast ? '>> ' + FF + '×' : '1×'; sp.classList.toggle('spd', fast || G.slowMo);
   if (cd !== undefined) {
     const cl = $('#cdline');
     if (G.state === 'count') cl.textContent = 'GO 신호가 뜨면 흔들 수 있어요';
@@ -1330,12 +1363,12 @@ function updateHud(force, now, cd) {
   }
   const ol = $('#rank');
   if (G.state === 'idle' || G.state === 'count') { if (ol.childElementCount) ol.innerHTML = ''; return; }
-  const R = sim.ranking().slice(0, 5);
-  while (ol.childElementCount < R.length) { const li = document.createElement('li'); li.innerHTML = '<b></b><i></i><span></span><em hidden>도착</em>'; ol.appendChild(li); }
+  const R = sim.ranking().slice(0, 12);
+  while (ol.childElementCount < R.length) { const li = document.createElement('li'); li.innerHTML = '<b></b><i></i><span></span><em hidden>✔</em>'; ol.appendChild(li); }
   while (ol.childElementCount > R.length) ol.lastChild.remove();
   const Lw = sim.winner || sim.leader();
   if (Lw) { const K = cssW / cam.vw, sx = (Lw.x - (cam.x - cam.vw / 2)) * K, sy = (Lw.y - cam.y) * K; ol.classList.toggle('dim', sx < ol.offsetLeft + ol.offsetWidth + 16 && sy < ol.offsetTop + ol.offsetHeight + 24); }
-  R.forEach((b, k) => { const li = ol.children[k]; li.children[0].textContent = k + 1; { const u = avatar(G.chars[b.i], G.colors[b.i], 40); if (li.children[1].dataset.u !== u) { li.children[1].dataset.u = u; li.children[1].style.backgroundImage = `url(${u})`; } } li.children[2].textContent = b.name; li.children[3].hidden = !b.done; });
+  R.forEach((b, k) => { const li = ol.children[k]; li.children[0].textContent = k + 1; li.className = (b.done ? 'fin' : '') + (k === 0 ? ' top' : ''); { const u = avatar(G.chars[b.i], G.colors[b.i], 40); if (li.children[1].dataset.u !== u) { li.children[1].dataset.u = u; li.children[1].style.backgroundImage = `url(${u})`; } } li.children[2].textContent = b.name; li.children[3].hidden = !b.done; });
 }
 
 /* ================= 그리기 ================= */
@@ -1454,9 +1487,11 @@ function draw(now) {
       if (!vis(b.y)) continue;
       const nm = short(b.name), down = (G.state === 'idle' || G.state === 'count') && b.lblDown, ear = b.ch === 'bunny' ? 1.9 : b.ch === 'cat' || b.ch === 'chick' ? 1.35 : 1.15;
       const ly = down ? b.y + b.r * 1.35 + fs + 4 / K : b.y - b.r * 1.3 * ear - 3 / K;
-      ctx.strokeStyle = INK; ctx.strokeText(nm, b.x, ly);
-      ctx.fillStyle = b === Lb && live ? '#ffcd75' : '#f4f4f4'; ctx.fillText(nm, b.x, ly);
-      if (b === Lb && live) crown(b.x, ly - fs - 2 / K, 8 / K);
+      if (b.x + b.r * 1.3 < x0 || b.x - b.r * 1.3 > x0 + cam.vw) continue;
+      const hw = ctx.measureText(nm).width / 2, lx = Math.max(x0 + hw + 4 / K, Math.min(x0 + cam.vw - hw - 44 / K, b.x));
+      ctx.strokeStyle = INK; ctx.strokeText(nm, lx, ly);
+      ctx.fillStyle = b === Lb && live ? '#ffcd75' : '#f4f4f4'; ctx.fillText(nm, lx, ly);
+      if (b === Lb && live) crown(lx, ly - fs - 2 / K, 8 / K);
     }
   }
   // 말풍선
@@ -1530,6 +1565,7 @@ function draw(now) {
 function crown(x, y, s) {
   ctx.fillStyle = '#ffcd75'; ctx.strokeStyle = INK; ctx.lineWidth = s * 0.3; ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x - s, y - s * 0.9); ctx.lineTo(x - s * 0.5, y - s * 0.4); ctx.lineTo(x, y - s * 1.1); ctx.lineTo(x + s * 0.5, y - s * 0.4); ctx.lineTo(x + s, y - s * 0.9); ctx.lineTo(x + s, y); ctx.closePath(); ctx.stroke(); ctx.fill();
 }
+function mmPx() { return Math.max(10, Math.min(20, cssW * 0.045)) + 10; }
 function drawMinimap(viewH) {
   const sim = G.sim, h = cssH - 12, k = h / H, w = Math.max(10, Math.min(20, cssW * 0.045, W * k)), x = cssW - w - 4, y = 6;
   ctx.fillStyle = INK; ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
@@ -1623,11 +1659,11 @@ function showResult() {
   $('#wKicker').textContent = G.practice ? '연습 게임 · 기록되지 않아요' : '오늘의 운은';
   $('#wBall').src = avatar(G.chars[Wb.i], G.colors[Wb.i], 128);
   $('#wName').textContent = Wb.name;
-  $('#wTime').textContent = `${fmtT(Wb.ft)} 만에 결승선 1등 통과 · ${G.names.length}명 출전`;
+  $('#wTime').textContent = `${fmtT(Wb.ft / PACE)} 만에 결승선 1등 통과 · ${G.names.length}명 출전`;
   { const ent = G.entries[Wb.i], tot = ent && ent.id ? records.filter(r => r.mid === ent.id).length : 0; if (!G.practice && tot) $('#wTime').textContent += ` · 통산 ${tot}회째 당첨`; }
   $('#wEx').textContent = !G.practice && settings.weekly ? '달력에 기록됐어요 · 이번 주 일요일까지 자동 제외' : (!G.practice ? '달력에 기록됐어요' : '');
   $('#podium').innerHTML = [1, 2].map(k => R[k] ? `<div><b>${k + 1}위${R[k].done ? '' : ' (주행 중)'}</b><span>${esc(R[k].name)}</span></div>` : '').join('');
-  $('#order').innerHTML = R.map((b, k) => `<li><b>${k + 1}</b><img alt="" src="${avatar(G.chars[b.i], G.colors[b.i], 44)}"><span>${esc(b.name)}</span><em>${b.done ? fmtT(b.ft) : '주행 중'}</em></li>`).join('');
+  $('#order').innerHTML = R.map((b, k) => `<li><b>${k + 1}</b><img alt="" src="${avatar(G.chars[b.i], G.colors[b.i], 44)}"><span>${esc(b.name)}</span><em>${b.done ? fmtT(b.ft / PACE) : '주행 중'}</em></li>`).join('');
   $('#mAgain').textContent = !G.practice && eligible().length < 2 ? '닫기' : '다시 하기';
   $('#modal').classList.add('open');
   $('#mAgain').focus({ preventScroll: true });
@@ -1716,7 +1752,7 @@ function renderCal(jump) {
     const k = `${calY}-${calM + 1}-${d}`, recs = byDay[k] || [], st = Date.UTC(calY, calM, d) - KST;
     monthCount += recs.length;
     const cls = ['cell']; if (st >= ws && st < ws + 7 * DAY) cls.push('wk'); if (k === todayK) cls.push('today'); if (k === calSel) cls.push('sel');
-    html += `<button class="${cls.join(' ')}" data-k="${k}" aria-label="${calM + 1}월 ${d}일 ${recs.length ? recs.map(r => r.name).join(', ') + ' 당첨' : '기록 없음'}"><span class="dn">${d}</span>${recs.slice(0, 2).map(r => `<i style="--c:${memberColor(r.mid)}">${esc(r.name)}</i>`).join('')}${recs.length > 2 ? `<span class="more">+${recs.length - 2}</span>` : ''}</button>`;
+    html += `<button class="${cls.join(' ')}" data-k="${k}" aria-label="${calM + 1}월 ${d}일 ${recs.length ? recs.map(r => r.name).join(', ') + ' 당첨' : '기록 없음'}"><span class="dn">${d}</span>${recs.slice(0, 2).map(r => `<i class="${[...r.name].length > 3 ? 'ln' : ''}" style="--c:${memberColor(r.mid)}">${esc(r.name)}</i>`).join('')}${recs.length > 2 ? `<span class="more">+${recs.length - 2}</span>` : ''}</button>`;
   }
   $('#calGrid').innerHTML = html;
   $('#calTitle').textContent = `${calY}년 ${calM + 1}월`;
