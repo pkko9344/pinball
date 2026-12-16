@@ -1,5 +1,5 @@
 /* 특수선 룰렛 오프라인 캐시 */
-const CACHE = 'pinball-v20-1';
+const CACHE = 'pinball-v21-1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

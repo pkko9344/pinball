@@ -74,7 +74,8 @@ button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px sol
 
 /* ---- 조작부 ---- */
 .deck{grid-area:deck;--cd:1;border-radius:8px;padding:10px 12px 12px;background:var(--dark);border:3px solid var(--ink);box-shadow:inset 0 3px 0 #ffffff14}
-.shakebox{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:10px;margin-top:4px}
+.nb.ff{background:radial-gradient(circle at 36% 30%,#c9fbff 0 14%,var(--cyan) 15% 62%,#3aa9b8 63%);touch-action:none;-webkit-user-select:none;user-select:none}.nb.ff::before{display:none}.nb.ff span{font-size:17px}
+.shakebox{display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;gap:10px;margin-top:4px}
 .nb{position:relative;width:108px;height:108px;border-radius:50%;border:4px solid var(--ink);cursor:pointer;background:radial-gradient(circle at 36% 30%,#ffb08f 0 14%,var(--orange) 15% 62%,#c8573a 63%);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;color:var(--ink);transition:transform .05s,box-shadow .05s,filter .15s}
 .nb::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--cd) * 360deg),#ffffff14 0);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%);mask:radial-gradient(circle,transparent 66%,#000 67%)}
 .nb:active,.nb.hit{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}
@@ -82,9 +83,6 @@ button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px sol
 .nb small{display:block;font:11px/1 var(--px);margin-top:5px;text-align:center}
 .nb.empty{filter:grayscale(1) brightness(.6)}
 .cooling .nb{filter:saturate(.5) brightness(.85)}
-.charges{display:flex;gap:7px}
-.charges i{width:16px;height:16px;background:var(--ink);box-shadow:inset 0 0 0 2px #ffffff10}
-.charges i.on{background:var(--sun);box-shadow:inset -3px -3px 0 #d79b2f,0 0 0 2px var(--ink)}
 .cdline{margin-top:10px;text-align:center;font:12px/1.4 var(--px);color:var(--grey)}
 .idle-ui{display:grid;gap:8px}
 .go{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
@@ -254,9 +252,7 @@ h3.sub small{color:var(--grey);font-size:11px}
       </div>
       <div class="race-ui">
         <div class="shakebox">
-          <div class="charges" id="charges" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-          <button class="nb" id="nbU" aria-label="흔들기 (한 판에 3번)"><div><span>흔들기</span><small id="shLeft">3회 남음</small></div></button>
-          <div class="charges" aria-hidden="true"></div>
+          <button class="nb ff" id="ffBtn" aria-label="누르고 있는 동안 빨리 감기"><div><span>빨리 감기</span><small>꾹 누르기</small></div></button>
         </div>
         <div class="cdline" id="cdline"></div>
       </div>
@@ -291,25 +287,24 @@ h3.sub small{color:var(--grey);font-size:11px}
       <h2>설정</h2>
       <div class="tg"><div><b>당첨자 주간 자동 제외</b><small>월~일 한 주 동안 당첨자는 게임에서 빠져요</small></div><button class="sw" role="switch" data-k="weekly" aria-label="당첨자 주간 자동 제외"></button></div>
       <div class="tg"><div><b>배경음악</b><small>레이스 중 칩튠, 결승 구간에서 빨라져요</small></div><button class="sw" role="switch" data-k="music" aria-label="배경음악"></button></div>
-      <div class="tg"><div><b>효과음</b><small>구르는 소리·흔들기·우승 팡파르</small></div><button class="sw" role="switch" data-k="sound" aria-label="효과음"></button></div>
+      <div class="tg"><div><b>효과음</b><small>구르는 소리·우승 팡파르</small></div><button class="sw" role="switch" data-k="sound" aria-label="효과음"></button></div>
       <div class="tg"><div><b>결승 슬로모션</b><small>결승선 직전 슬로모션 + 줌</small></div><button class="sw" role="switch" data-k="slow" aria-label="결승 슬로모션"></button></div>
-      <div class="tg"><div><b>진동</b><small>흔들기 때 진동 (지원 기기만)</small></div><button class="sw" role="switch" data-k="vib" aria-label="진동"></button></div>
+      <div class="tg"><div><b>진동</b><small>우승 때 진동 (지원 기기만)</small></div><button class="sw" role="switch" data-k="vib" aria-label="진동"></button></div>
     </section>
 
     <section class="panel">
       <h2>이렇게 진행돼요</h2>
       <ol class="rules">
         <li>출발 위치는 매 판 섞이고, 결과는 실제 충돌로만 정해져요. <b>결승선을 먼저 통과</b>한 크루가 당첨.</li>
-        <li>크루마다 <b>동물 캐릭터</b>가 있어요. 곰은 묵직하고 토끼는 흔들기에 잘 떠오르는 식으로 특성이 아주 살짝 달라요(승률은 시뮬레이션으로 맞춤).</li>
-        <li><b>흔들기는 한 판에 3번</b>. 굴러가는 크루가 모두 살짝 떠올랐다 떨어져요. 막혔을 때나 결승 직전에 쓰면 순위가 바뀌어요.</li>
-        <li>코스는 출발 깔때기 → 지그재그 경사로 → 핀 숲 → 물레방아 → 구불길 → 결승 깔때기. 돌발 효과 없이 <b>공이 코스를 따라 굴러 내려가기만</b> 해요.</li>
+        <li>크루마다 <b>동물 캐릭터</b>가 있어요. 곰은 묵직하고 토끼는 가벼운 식으로 특성이 아주 살짝 달라요(승률은 시뮬레이션으로 맞춤).</li>
+        <li>코스는 출발 깔때기 → 계단 폭포 → 긴 미끄럼틀 → 핀 숲·바위 → 물레방아 → 세 갈래 길 → 결승 깔때기. 조작 없이 <b>공이 코스를 따라 굴러 내려가기만</b> 해요.</li>
         <li>게임 밖에서 정한 당첨자는 <b>달력에서 날짜를 누르고 직접 추가</b>할 수 있어요.</li>
         <li>경기 중 화면을 <b>꾹 누르고 있으면 빨리 감기</b>, 손을 떼면 원래 속도. 결승 앞에서 접전이면 자동 슬로모션.</li>
       </ol>
     </section>
   </div>
 </main>
-<p class="foot">특수선 룰렛 · MARBLE RACE v20 — 크루와 당첨 기록은 서버에 저장돼서, 앱을 연 모든 휴대폰에서 같이 보여요.</p>
+<p class="foot">특수선 룰렛 · MARBLE RACE v21 — 크루와 당첨 기록은 서버에 저장돼서, 앱을 연 모든 휴대폰에서 같이 보여요.</p>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="wName">
   <div class="card">
@@ -340,13 +335,13 @@ h3.sub small{color:var(--grey);font-size:11px}
 </div>
 <script>/* ===== PinSim: 구슬 레이스 물리 코어 (DOM 없음) =====
    Marble Roulette 처럼 공이 코스를 따라 굴러 내려가기만 한다.
-   범퍼·플리퍼·돌발 이벤트 없음. 벽·핀은 거의 튕기지 않는다. */
+   범퍼·플리퍼·돌발 이벤트·흔들기 없음. 벽·핀은 거의 튕기지 않는다. */
 (function (root) {
 'use strict';
-const W = 1000, H = 6160, BR = 13, FINISH_Y = 5820, START_Y = 180, D = 0;
+const W = 1000, H = 7000, BR = 13, FINISH_Y = 6660, START_Y = 180, D = 0;
 const G = 1000, VMAX = 1500, BAND = 80;
 // 부드러운 속도 제한: VSOFT 를 넘는 속도는 서서히 줄여서 자유낙하도 눈으로 따라갈 수 있게
-const VSOFT = 500, DRAG = 4;
+const VSOFT = 420, DRAG = 5;
 
 function rng32(seed) {
   let a = seed >>> 0;
@@ -381,58 +376,68 @@ function buildCourse() {
   const pegRows = (y0, y1, dy, dx, xa, xb) => { for (let r = 0, y = y0; y <= y1; y += dy, r++) for (let x = xa + (r % 2 ? dx / 2 : 0); x <= xb; x += dx) pegs.push([x, y]); };
 
   C.sections = [
-    { no: '01', name: 'START', ko: '출발', y0: 0, y1: 720 },
-    { no: '02', name: 'ZIGZAG', ko: '지그재그', y0: 720, y1: 2080 },
-    { no: '03', name: 'PEGS', ko: '핀 숲', y0: 2080, y1: 3120 },
-    { no: '04', name: 'WHEELS', ko: '물레방아', y0: 3120, y1: 4220 },
-    { no: '05', name: 'SNAKE', ko: '구불길', y0: 4220, y1: 5240 },
-    { no: '06', name: 'GOAL', ko: '결승', y0: 5240, y1: H }
+    { no: '01', name: 'START', ko: '출발', y0: 0, y1: 780 },
+    { no: '02', name: 'STAIRS', ko: '계단 폭포', y0: 780, y1: 1900 },
+    { no: '03', name: 'SLIDE', ko: '긴 미끄럼틀', y0: 1900, y1: 2860 },
+    { no: '04', name: 'ROCKS', ko: '핀 숲 · 바위', y0: 2860, y1: 3960 },
+    { no: '05', name: 'WHEELS', ko: '물레방아', y0: 3960, y1: 5010 },
+    { no: '06', name: 'SPLIT', ko: '세 갈래 길', y0: 5010, y1: 6090 },
+    { no: '07', name: 'GOAL', ko: '결승', y0: 6090, y1: H }
   ];
 
   seg(20, -60, 20, H, { kind: 'side' }); seg(W - 20, -60, W - 20, H, { kind: 'side' });
   seg(20, 24, W - 20, 24, { kind: 'top' }); seg(20, H - 20, W - 20, H - 20, { kind: 'floor' });
   C.gate = seg(20, START_Y, W - 20, START_Y, { r: 4, kind: 'gate', active: true });
 
-  // 코스 바깥벽: 왼쪽 경계선 LB, 오른쪽 경계선 RB (그 바깥은 막힌 벽)
+  // 코스 바깥벽: 왼쪽 경계선 LB (오른쪽은 좌우 대칭). 구간마다 폭이 달라진다
   const LB = [
-    [20, 240], [20, 250], [385, 520], [385, 700], [170, 742], // 01 깔때기 → 통로
-    [170, 2040], [100, 2140],                                // 02 지그재그 → 넓어짐
-    [100, 3040], [150, 3160],                                // 03 핀 숲 → 살짝 좁아짐
-    [150, 4140], [450, 4300],                                // 04 물레방아 → 구불길 입구
-    [100, 4560], [500, 4860], [100, 5160],                   // 05 구불길 (좌 → 우 → 좌)
-    [100, 5300], [425, 5700], [425, 5880], [20, 5960]        // 06 결승 깔때기 → 출구
+    [20, 240], [20, 300], [330, 560], [330, 640], [20, 760],   // 01 모래시계 깔때기 → 다시 전체 폭
+    [20, 3950], [120, 4050], [120, 4980],                      // 02~04 전체 폭 · 05 물레방아는 조금 좁게
+    [60, 5060], [60, 6100],                                    // 06 세 갈래 길
+    [425, 6520], [425, 6720], [20, 6800]                       // 07 결승 깔때기 → 출구
   ];
-  const RB = [
-    [980, 240], [980, 250], [615, 520], [615, 700], [830, 742],
-    [830, 2040], [900, 2140],
-    [900, 3040], [850, 3160],
-    [850, 4140], [750, 4300],
-    [400, 4560], [800, 4860], [400, 5160],
-    [900, 5300], [575, 5700], [575, 5880], [980, 5960]
-  ];
-  poly(LB); poly(RB);
+  const mirror = pts => pts.map(p => [W - p[0], p[1]]);
+  poly(LB); poly(mirror(LB));
 
-  /* 01 출발: 깔때기 가운데 작은 핀 */
-  circ(500, 625, 7);
+  /* 01 출발: 깔때기 안 핀 3개, 목 아래 쐐기로 좌우로 갈라짐 */
+  [[360, 440], [500, 470], [640, 440]].forEach(p => circ(p[0], p[1], 7));
+  poly([[500, 690], [548, 742], [452, 742]]);
 
-  /* 02 지그재그 경사로 6단 (좌우로 번갈아 굴러 내려감) */
-  for (let k = 0; k < 6; k++) { const y = 762 + k * 223; if (k % 2) ramp(830, y, 300, y + 120); else ramp(170, y, 700, y + 120); }
+  /* 02 계단 폭포: 짧은 선반이 벽돌처럼 엇갈려 있어 공이 선반에서 선반으로 떨어진다 */
+  const ledge = (cx, y, dir, half) => ramp(cx - half, y - dir * 15, cx + half, y + dir * 15);
+  for (let k = 0; k < 7; k++) {
+    const y = 860 + k * 150;
+    if (k % 2 === 0) [150, 500, 850].forEach((cx, i) => ledge(cx, y, (k / 2 + i) % 2 ? 1 : -1, 85));
+    else { [325, 675].forEach((cx, i) => ledge(cx, y, (k + i) % 2 ? 1 : -1, 85)); ramp(10, y - 12, 110, y + 14); ramp(W - 10, y - 12, W - 110, y + 14); }
+  }
 
-  /* 03 핀 숲 */
-  pegRows(2200, 2990, 62, 76, 136, 864);
+  /* 03 긴 미끄럼틀: 전체 폭을 가로지르는 긴 경사로 2개 → V자 깔때기 */
+  ramp(10, 1960, 820, 2200);
+  ramp(W - 10, 2330, 220, 2560);
+  ramp(10, 2650, 440, 2780); ramp(W - 10, 2650, 560, 2780);   // V자 깔때기로 가운데 모임
 
-  /* 04 물레방아: 막대 4개 → 핀 → 막대 3개 → 비스듬한 날개 */
-  [250, 417, 583, 750].forEach((x, i) => bar(x, 3330, 62, i % 2 ? -4.2 : 4.2, i * 0.8));
-  pegRows(3450, 3510, 60, 84, 200, 800);
-  [333, 500, 667].forEach((x, i) => bar(x, 3640, 62, i % 2 ? 4.2 : -4.2, i * 1.1));
-  for (let x = 215; x <= 785; x += 95) fin(x, 3800, Math.PI / 4);
-  for (let x = 262; x <= 740; x += 95) fin(x, 3880, -Math.PI / 4);
-  pegRows(3990, 4110, 60, 80, 200, 800);
+  /* 04 핀 숲 · 바위: 넓은 핀밭에 크고 작은 바위 5개 */
+  [[260, 3080, 44], [720, 3170, 50], [470, 3390, 56], [190, 3640, 46], [760, 3700, 48]].forEach(([x, y, r]) => circ(x, y, r, { kind: 'rock', e: 0.15 }));
+  pegRows(2920, 3880, 64, 84, 62, 938);
 
-  /* 05 구불길: 벽을 따라 미끄러지며 좌우로 세 번 꺾인다 (벽이 곧 코스) */
+  /* 05 물레방아: 작은 막대 5개 → 핀 → 천천히 도는 큰 바퀴 → 날개 */
+  [210, 355, 500, 645, 790].forEach((x, i) => bar(x, 4140, 52, i % 2 ? -4.2 : 4.2, i * 0.7));
+  pegRows(4240, 4300, 60, 90, 160, 840);
+  C.rotors.push({ cx: 500, cy: 4530, n: 4, len: 165, r: 8, w: 1.3, a: 0.4, e: 0.15, big: true }); circ(500, 4530, 18, { kind: 'hub' });
+  [[200, 4450], [250, 4600], [800, 4450], [750, 4600]].forEach(p => pegs.push(p));
+  for (let k = 0, x = 190; x <= 810; x += 104, k++) fin(x, 4800, k % 2 ? -Math.PI / 4 : Math.PI / 4);
+  pegRows(4880, 4940, 60, 96, 170, 830);
 
-  /* 06 결승: 핀 세 줄로 퍼뜨린 뒤 넓은 깔때기 → 출구 하나 */
-  pegRows(5330, 5470, 70, 84, 160, 840);
+  /* 06 세 갈래 길: 섬 2개로 세 길. 왼쪽 선반 · 가운데 핀 · 오른쪽 작은 물레방아 */
+  const island = cx => poly([[cx, 5100], [cx + 50, 5200], [cx + 50, 5960], [cx, 6060], [cx - 50, 5960], [cx - 50, 5200]]);
+  island(350); island(650);
+  ramp(50, 5280, 240, 5330); ramp(310, 5440, 120, 5490); ramp(50, 5600, 240, 5650); ramp(310, 5760, 120, 5810);
+  pegRows(5240, 5900, 66, 60, 440, 560);
+  bar(820, 5350, 58, 3.4, 0); bar(820, 5700, 58, -3.4, 1.2);
+  [[760, 5525], [880, 5525], [790, 5880], [860, 5940]].forEach(p => pegs.push(p));
+
+  /* 07 결승: 핀 세 줄로 퍼뜨린 뒤 넓은 깔때기 → 출구 하나 */
+  pegRows(6150, 6290, 70, 90, 120, 880);
   C.exits = [[425, 575]];
   C.lock = { active: false };
   C.finish = { y: FINISH_Y };
@@ -464,17 +469,17 @@ function buildCourse() {
 }
 
 /* ---------- 캐릭터 특성 (아주 살짝) ----------
-   m 무게 · e 튕김 · f 마찰(클수록 경사로에서 느림) · u 흔들기 반응 · bb 공끼리 반발 */
+   m 무게 · e 튕김 · f 마찰(클수록 경사로에서 느림) · bb 공끼리 반발 */
 const TRAITS = {
-  ball:   { m: 1,    e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
-  cat:    { m: 0.97, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 0.95,    bb: 0.15 },
-  dog:    { m: 1.03, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
-  bear:   { m: 1.2,  e: 0.9,  f: 1,    k: 1, g: 1, lr: 1, u: 0.9,  bb: 0.15 },
-  bunny:  { m: 0.92, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1.1,  bb: 0.15 },
-  frog:   { m: 1,    e: 0.8,  f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
-  chick:  { m: 0.92, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
-  penguin:{ m: 1,    e: 1,    f: 0.99, k: 1, g: 1, lr: 1, u: 1,    bb: 0.15 },
-  pig:    { m: 1.08, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1,    bb: 0.18 }
+  ball:   { m: 1,    e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  cat:    { m: 0.97, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  dog:    { m: 1,    e: 1,    f: 0.99, k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  bear:   { m: 1.1,  e: 0.9,  f: 1,    k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  bunny:  { m: 0.95, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  frog:   { m: 1,    e: 0.9,  f: 1,    k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  chick:  { m: 0.95, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  penguin:{ m: 1,    e: 1,    f: 0.99, k: 1, g: 1, lr: 1, u: 1, bb: 0.15 },
+  pig:    { m: 1.05, e: 1,    f: 1,    k: 1, g: 1, lr: 1, u: 1, bb: 0.18 }
 };
 
 /* ---------- 시뮬레이션 ---------- */
@@ -617,17 +622,6 @@ function createSim(names, seed, colors, chars) {
   sim.progress = () => { const L = sim.leader(); return L ? Math.max(0, Math.min(1, (L.y - START_Y) / (FINISH_Y - START_Y))) : 1; };
   sim.openGate = () => { sim.open = true; C.gate.active = false; balls.forEach(b => { b.at = sim.t; b.ax = b.x; b.ay = b.y; }); emit('go'); };
 
-  /* 흔들기: 달리는 공 모두를 살짝 위로 띄우고 좌우로 조금 흩뜨린다 */
-  sim.shake = (dir, power) => {
-    const base = 300 * (power || 1);
-    for (const b of balls) {
-      if (b.done || b.cap) continue;
-      const m = base * b.t.u * (0.8 + rnd() * 0.4);
-      b.vy -= m; b.vx += (rnd() - 0.5) * m * 0.9;
-    }
-    emit('shake', { dir });
-  };
-
   sim.step = (dt) => {
     const SUB = 8, h = dt / SUB;
     for (let k = 0; k < SUB; k++) substep(h);
@@ -663,7 +657,6 @@ const store = {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 const VIRTUAL = ['치즈', '보리', '콩이', '두부', '망고', '호두', '깨비', '모찌', '쿠키'];
-const SHAKE_CD = 1000, SHAKES = 3;
 // 진행 속도: 구슬이 둥실둥실 떨어지는 Marble Roulette 체감에 맞춤 (기존 대비 0.72배). 빨리 감기는 1.6배
 const PACE = 0.72, FF = 1.6;
 
@@ -829,7 +822,7 @@ const cam = { x: W / 2, y: 0, vw: W, ox: 0, oy: 0, vx: 0, vy: 0 };
 const G = {
   state: 'idle', sim: null, practice: false, entries: [], names: [], colors: [], sprites: [],
   speed: 1, hold: false, slowMo: false, camA: null, camB: null, camPend: 0, ts: 0.72, slowAcc: 0, countT: 0, countLabel: '3', gateAnim: -1, hitstop: 0, finishAt: 0, resultShown: false,
-  lastShake: -9999, shakes: SHAKES, tilt: 0, danger: false, idleKey: '',
+  tilt: 0, danger: false, idleKey: '',
   parts: [], pops: [], toasts: [], trails: [], banner: null, secIdx: -1, finalOn: false, flashAll: 0, bubbles: [], caps: [], lastLead: null, leadAt: 0, closeDone: false, rank10: null
 };
 window.__pin = G; window.__view = () => ({ x: cam.x, y: cam.y, vw: cam.vw, cssW, cssH }); window.__cache = () => cache;
@@ -853,7 +846,7 @@ function layout() {
 /* ---- 인서트(플레이필드 조명) ---- */
 const INS = [];
 function addIns(x, y, kind, col, ang, grp, label, idx) { INS.push({ x, y, kind, col, ang: ang || 0, grp, label, idx: idx || 0, i: INS.length }); }
-COURSE.rails.forEach((s, ri) => {
+COURSE.rails.filter(s => Math.hypot(s.bx - s.ax, s.by - s.ay) > 300).forEach((s, ri) => {
   const a = Math.atan2(s.by - s.ay, s.bx - s.ax); let nx = Math.sin(a), ny = -Math.cos(a); if (ny > 0) { nx = -nx; ny = -ny; }
   [0.25, 0.5, 0.75].forEach((t, k) => addIns(s.ax + (s.bx - s.ax) * t + nx * 22, s.ay + (s.by - s.ay) * t + ny * 22, 'chev', '#ffcd75', a, 'rail', null, ri * 3 + k));
 });
@@ -869,12 +862,12 @@ function insShape(g, n) {
 /* ================= 크루 캐릭터 ================= */
 const INK = '#1a1c2c';
 const CHARS = {
-  cat:     { name: '고양이', tag: '사뿐사뿐 착지', d: '조금 가벼움 · 흔들기 살짝 ↓' },
-  dog:     { name: '강아지', tag: '꾸준히 굴러감', d: '조금 무거움' },
-  bear:    { name: '곰', tag: '묵직하게 밀고 감', d: '무게 ↑ · 흔들기 반응 ↓' },
-  bunny:   { name: '토끼', tag: '흔들면 높이 점프', d: '흔들기 반응 ↑ · 가벼움' },
+  cat:     { name: '고양이', tag: '사뿐사뿐 착지', d: '조금 가벼움' },
+  dog:     { name: '강아지', tag: '꾸준히 굴러감', d: '경사로에서 아주 살짝 빠름' },
+  bear:    { name: '곰', tag: '묵직하게 밀고 감', d: '무게 ↑ · 잘 안 튐' },
+  bunny:   { name: '토끼', tag: '깡총깡총 가벼움', d: '조금 가벼움' },
   frog:    { name: '개구리', tag: '끈적한 발바닥', d: '잘 안 튐' },
-  chick:   { name: '병아리', tag: '가볍게 통통', d: '가벼움 ↑ · 잘 밀려남' },
+  chick:   { name: '병아리', tag: '가볍게 통통', d: '조금 가벼움 · 잘 밀려남' },
   penguin: { name: '펭귄', tag: '배로 미끄러지기', d: '경사로에서 아주 살짝 빠름' },
   pig:     { name: '돼지', tag: '부딪히면 밀어냄', d: '무게 ↑ · 공끼리 반동 ↑' }
 };
@@ -940,7 +933,7 @@ const memberAv = (m, px) => { const i = members.indexOf(m); return avatar(member
 const recAv = (r, px) => { const m = memberById(r.mid); return m ? memberAv(m, px) : avatar('cat', '#94b0c2', px); };
 
 /* ---- 정적 레이어 캐시 (인디 팔레트) ---- */
-const SEC_COL = ['#29366f', '#5d275d', '#257179', '#333c57', '#41365e', '#b13e53'], SEC_COL2 = ['#3b5dc9', '#8a3c86', '#38b764', '#566c86', '#6b5a9a', '#ef7d57'];
+const SEC_COL = ['#29366f', '#5d275d', '#2b4a6e', '#257179', '#333c57', '#41365e', '#b13e53'], SEC_COL2 = ['#3b5dc9', '#8a3c86', '#41a6f6', '#38b764', '#566c86', '#6b5a9a', '#ef7d57'];
 const PXF = '"Galmuri11","Galmuri9",monospace';
 function buildCache() {
   KC = Math.min(2, dpr * KMAX, Math.sqrt(9e6 / (W * H)));
@@ -963,7 +956,7 @@ function paintStatic(g) {
   g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 4; C.rotors.forEach(r => ring(g, r.cx, r.cy, r.len + 10));
   // 구역 번호
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  [[0, 400], [1, 1100], [2, 2600], [3, 3500], [4, 4700], [5, 5560]].forEach(([i, y]) => {
+  COURSE.sections.map((s, i) => [i, i === 0 ? 420 : (s.y0 + s.y1) / 2 - 50]).forEach(([i, y]) => {
     const s = C.sections[i];
     g.fillStyle = 'rgba(255,255,255,.07)'; g.font = `700 140px ${PXF}`; g.fillText(s.no, W / 2, y);
     g.fillStyle = 'rgba(255,255,255,.14)'; g.font = `34px ${PXF}`; g.fillText(s.name + ' · ' + s.ko, W / 2, y + 92);
@@ -987,6 +980,7 @@ function paintStatic(g) {
   for (const c of C.circles) {
     if (c.kind === 'peg') { g.fillStyle = INK; disk(g, c.x + 1.5, c.y + 2, c.r + 1.6); disk(g, c.x, c.y, c.r + 1.6); g.fillStyle = '#f4f4f4'; disk(g, c.x, c.y, c.r); }
     else if (c.kind === 'hub') { g.fillStyle = INK; disk(g, c.x, c.y, c.r + 3); }
+    else if (c.kind === 'rock') { g.fillStyle = INK; disk(g, c.x + 4, c.y + 6, c.r + 4); disk(g, c.x, c.y, c.r + 4); g.fillStyle = '#94b0c2'; disk(g, c.x, c.y, c.r); g.fillStyle = '#566c86'; disk(g, c.x + c.r * 0.18, c.y + c.r * 0.2, c.r * 0.78); g.fillStyle = '#c3d3de'; disk(g, c.x - c.r * 0.35, c.y - c.r * 0.38, c.r * 0.22); }
     else if (c.kind === 'post' || c.kind === 'rubber') { g.fillStyle = INK; disk(g, c.x, c.y, c.r + 3); g.fillStyle = '#a7f070'; disk(g, c.x, c.y, c.r); g.fillStyle = INK; disk(g, c.x, c.y, c.r * 0.35); }
   }
   for (const n of INS) { g.fillStyle = 'rgba(26,28,44,.55)'; insShape(g, n); if (n.label) { g.fillStyle = 'rgba(244,244,244,.35)'; g.font = `700 18px ${PXF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n.label, n.x, n.y + 1); } }
@@ -1030,7 +1024,7 @@ function startRace(practice) {
   G.practice = practice;
   newSim(practice ? (el.length >= 2 ? el : VIRTUAL.map(name => ({ name }))) : el);
   G.state = 'count'; G.countT = 0; G.countLabel = '3'; G.speed = 1; G.hold = false; G.slowMo = false; G.camA = G.camB = null; G.ts = PACE; G.slowAcc = 0; G.finalOn = false; G.resultShown = false;
-  G.tilt = 0; G.shakes = SHAKES; G.lastShake = -9999; G.danger = false; updateCharges(); G.bubbles.length = 0; G.caps.length = 0; G.lastLead = null; G.leadAt = 0; G.closeDone = false; G.rank10 = null; G.parts.length = 0; G.pops.length = 0; G.toasts.length = 0; G.banner = null; G.secIdx = -1; G.gateAnim = -1;
+  G.tilt = 0; G.danger = false; G.bubbles.length = 0; G.caps.length = 0; G.lastLead = null; G.leadAt = 0; G.closeDone = false; G.rank10 = null; G.parts.length = 0; G.pops.length = 0; G.toasts.length = 0; G.banner = null; G.secIdx = -1; G.gateAnim = -1;
   document.body.classList.add('racing');
   $('#hint').style.opacity = 1;
   sfx.count(false); dmdShow(practice ? 'PRACTICE' : 'READY', `${G.names.length}명 출발 준비`, { dur: 700 });
@@ -1039,30 +1033,17 @@ function startRace(practice) {
   if (r.top < -4 || r.bottom > window.innerHeight + 4) cab.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/* ---- 흔들기: 한 판에 3번 ---- */
-function updateCharges() { const n = G.shakes; document.querySelectorAll('#charges i').forEach((el, k) => el.classList.toggle('on', k < n)); $('#shLeft').textContent = n ? `${n}회 남음` : '다 썼어요'; $('#nbU').classList.toggle('empty', !n); }
-function doShake() {
-  if (G.state !== 'race') return;
-  const now = performance.now(), btn = $('#nbU');
-  btn.classList.add('hit'); setTimeout(() => btn.classList.remove('hit'), 90);
-  if (G.shakes <= 0) { $('#cdline').textContent = '이번 판 흔들기 3번을 다 썼어요'; return; }
-  if (now - G.lastShake < SHAKE_CD) return;
-  sfx.init();
-  G.lastShake = now; G.shakes--;
-  G.sim.shake('U', 1.35);
-  G.sim.balls.filter(b => !b.done).sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => bubble(b, 'shake', true));
-  cam.vy -= 320; cam.vx += (Math.random() - 0.5) * 160;
-  sfx.shake(1.4); vib(50);
-  const L = G.sim.leader(); if (L) dust(L.x, L.y);
-  dmdShow('흔들기!', G.shakes ? `${G.shakes}회 남음` : '마지막 흔들기!', { dur: 900, pri: 2, flash: !G.shakes });
-  updateCharges();
+/* ---- 빨리 감기 버튼: 누르고 있는 동안만 ---- */
+{
+  const ff = $('#ffBtn');
+  const on = e => { e.preventDefault(); if (G.state !== 'race') return; G.hold = true; ff.classList.add('hit'); $('#hint').style.opacity = 0; updateHud(true); };
+  const off = () => { ff.classList.remove('hit'); if (G.hold) { G.hold = false; updateHud(true); } };
+  ff.addEventListener('pointerdown', on); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => ff.addEventListener(t, off));
 }
-$('#nbU').addEventListener('pointerdown', e => { e.preventDefault(); doShake(); });
 document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('textarea,input')) return;
   const k = e.key;
-  if (G.state === 'race' && (k === 'ArrowUp' || k === ' ')) { e.preventDefault(); doShake(); }
-  else if ((k === 'f' || k === 'F') && (G.state === 'race' || G.state === 'count')) toggleSpeed();
+  if ((k === 'f' || k === 'F') && (G.state === 'race' || G.state === 'count')) toggleSpeed();
   else if (k === 'Escape') { closeModal(); $('#imodal').classList.remove('open'); }
 });
 function toggleSpeed() { G.speed = G.speed === 1 ? FF : 1; dmdShow(G.speed > 1 ? 'FAST >>' : 'NORMAL', null, { dur: 700, pri: 2 }); $('#hint').style.opacity = 0; updateHud(true); }
@@ -1197,11 +1178,8 @@ function update(dt, now) {
     const el = now - G.finishAt;
     if ((el > 3800 && sim.finished.length >= Math.min(3, G.names.length)) || el > 7500) { G.resultShown = true; G.state = 'done'; showResult(); }
   }
-  const cd = Math.min(1, (now - G.lastShake) / SHAKE_CD), deck = $('#deck');
-  deck.style.setProperty('--cd', cd.toFixed(3));
-  deck.classList.toggle('cooling', cd < 1 && G.state === 'race');
   hudT -= dt;
-  if (hudT <= 0) { hudT = 0.12; updateHud(false, now, cd); }
+  if (hudT <= 0) { hudT = 0.12; updateHud(false, now, 1); }
 }
 function updateHud(force, now, cd) {
   const sim = G.sim; if (!sim) return;
@@ -1211,11 +1189,9 @@ function updateHud(force, now, cd) {
   const sp = $('#hSpd'), fast = G.hold || G.speed > 1; sp.textContent = G.slowMo && G.state === 'race' ? 'SLOW' : fast ? '>> ' + FF + '×' : '1×'; sp.classList.toggle('spd', fast || G.slowMo);
   if (cd !== undefined) {
     const cl = $('#cdline');
-    if (G.state === 'count') cl.textContent = 'GO 신호가 뜨면 흔들 수 있어요';
+    if (G.state === 'count') cl.textContent = '곧 출발해요!';
     else if (G.state !== 'race') cl.textContent = '결승 통과! 결과를 확인하세요';
-    else if (G.shakes <= 0) cl.textContent = '흔들기를 다 썼어요 · 끝까지 응원!';
-    else if (cd < 1) cl.textContent = '쿵!';
-    else cl.textContent = `흔들기 ${G.shakes}회 남음 · 아껴 쓰세요 (스페이스바도 돼요)`;
+    else cl.textContent = G.hold ? '빨리 감는 중 >>' : '버튼이나 화면을 꾹 누르면 빨리 감기';
   }
   const ol = $('#rank');
   if (G.state === 'idle' || G.state === 'count') { if (ol.childElementCount) ol.innerHTML = ''; return; }
@@ -1254,7 +1230,7 @@ function draw(now) {
       ctx.strokeStyle = INK; ctx.lineWidth = r.r * 2 + 6; ctx.beginPath(); ctx.moveTo(r.cx, r.cy + 3); ctx.lineTo(tx, ty + 3); ctx.stroke(); ctx.beginPath(); ctx.moveTo(r.cx, r.cy); ctx.lineTo(tx, ty); ctx.stroke();
       ctx.strokeStyle = '#f4f4f4'; ctx.lineWidth = r.r * 2; ctx.beginPath(); ctx.moveTo(r.cx, r.cy); ctx.lineTo(tx, ty); ctx.stroke();
     }
-    ctx.fillStyle = '#ef7d57'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.cx, r.cy, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ef7d57'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.cx, r.cy, r.big ? 18 : 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   if (!sim.open || (G.gateAnim >= 0 && G.gateAnim < 1)) {
     const a = sim.open ? G.gateAnim * 1.35 : 0, len = (W - 40) / 2;
@@ -1389,7 +1365,6 @@ function drawMinimap(viewH) {
 const BUB = {
   hit: ['으악!', '아야!', '히익', '꺄악', '어지러워', '또?!', '비켜!', '살려줘'],
   lead: ['1등이다!', '가즈아!', '따라와 봐~', '내가 먼저!'],
-  shake: ['우와앗', '흔들지 마!', '날아간다~', '어어어?'],
   win: ['이겼다!!', '오늘은 내 날!', '야호!']
 };
 function bubble(b, kind, force) {
@@ -1777,7 +1752,7 @@ window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(la
 $('#logoAv').src = avatar('cat', '#ffcd75', 84);
 seedOnce();
 members = cleanM(members); records = cleanR(records); saveMembers();
-renderMembers(); renderCal(); renderRank(); updateCharges(); cloudInit();
+renderMembers(); renderCal(); renderRank(); cloudInit();
 layout(); setIdle();
 requestAnimationFrame(t => { lastT = t; frame(t); });
 const fontsReady = document.fonts && document.fonts.load ? Promise.all(['12px "Galmuri11"', '700 12px "Galmuri11"'].map(f => document.fonts.load(f, '가A1'))) : Promise.resolve();
